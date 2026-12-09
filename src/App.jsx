@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { ResultsProvider } from './context/ResultsContext';
 import Layout from './components/Layout';
 import Landing from './pages/Landing';
@@ -57,6 +58,7 @@ function App() {
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Analytics />
     </ResultsProvider>
   );
 }
