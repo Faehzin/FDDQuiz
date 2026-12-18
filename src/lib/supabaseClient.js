@@ -27,6 +27,7 @@ let pendingSave = Promise.resolve();
 
 export function saveQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
   pendingSave = insertQuizResult(tipoQuiz, resultadoId, vetorUsuario).catch(() => {});
+  countsCache.delete(tipoQuiz);
   return pendingSave;
 }
 
@@ -49,43 +50,71 @@ async function insertQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
 
 /**
  * Quantos jogadores tiveram o mesmo resultado, em porcentagem do total do quiz.
- * Usa só contagens (`head: true`), sem baixar linhas. Precisa de leitura
- * pública em `quiz_results`; se o banco estiver fora do ar, sem permissão ou
- * vazio, devolve `null` e a interface simplesmente não mostra a linha.
+ *
+ * `quiz_results` só aceita insert do público (RLS), então a leitura passa pela
+ * função `quiz_result_counts`, que devolve só as contagens por resultado, sem
+ * expor nenhuma linha. Se a função não existir, o banco estiver fora do ar ou
+ * a tabela estiver vazia, devolve `null` e a interface não mostra a linha.
+ * As contagens de cada quiz ficam guardadas na sessão (uma chamada por quiz).
+ *
+ * SQL da função (rodar uma vez no Supabase):
+ *
+ * create or replace function public.quiz_result_counts(p_tipo_quiz text)
+ * returns table (resultado_id text, total bigint)
+ * language sql stable security definer set search_path = ''
+ * as $$
+ *   select q.resultado_id, count(*)::bigint
+ *   from public.quiz_results q
+ *   where q.tipo_quiz = p_tipo_quiz
+ *   group by q.resultado_id
+ * $$;
+ * revoke all on function public.quiz_result_counts(text) from public;
+ * grant execute on function public.quiz_result_counts(text) to anon, authenticated;
  *
  * @param {'deuses' | 'organizacoes'} tipoQuiz
  * @param {string} resultadoId
  * @returns {Promise<{ percent: number, total: number } | null>}
  */
+const countsCache = new Map();
+
+function loadCounts(tipoQuiz) {
+  if (!countsCache.has(tipoQuiz)) {
+    const request = pendingSave
+      .then(() => supabase.rpc('quiz_result_counts', { p_tipo_quiz: tipoQuiz }))
+      .then(({ data, error }) => {
+        if (error) {
+          console.warn('[supabase] Não foi possível contar os resultados:', error.message);
+          countsCache.delete(tipoQuiz);
+          return null;
+        }
+        return data ?? [];
+      })
+      .catch((error) => {
+        console.warn('[supabase] Falha ao contar os resultados:', error?.message);
+        countsCache.delete(tipoQuiz);
+        return null;
+      });
+    countsCache.set(tipoQuiz, request);
+  }
+  return countsCache.get(tipoQuiz);
+}
+
 export async function fetchResultShare(tipoQuiz, resultadoId) {
   if (!supabase) return null;
 
-  try {
-    await pendingSave;
+  const rows = await loadCounts(tipoQuiz);
+  if (!rows) return null;
 
-    const [totalRes, sameRes] = await Promise.all([
-      supabase.from('quiz_results').select('*', { count: 'exact', head: true }).eq('tipo_quiz', tipoQuiz),
-      supabase
-        .from('quiz_results')
-        .select('*', { count: 'exact', head: true })
-        .eq('tipo_quiz', tipoQuiz)
-        .eq('resultado_id', resultadoId),
-    ]);
-
-    if (totalRes.error || sameRes.error) {
-      console.warn('[supabase] Não foi possível contar os resultados:', (totalRes.error || sameRes.error).message);
-      return null;
-    }
-
-    const total = totalRes.count ?? 0;
-    const same = sameRes.count ?? 0;
-    if (total === 0) return null;
-
-    return { percent: (same / total) * 100, total };
-  } catch (error) {
-    console.warn('[supabase] Falha ao contar os resultados:', error?.message);
-    return null;
+  let total = 0;
+  let same = 0;
+  for (const row of rows) {
+    const n = Number(row.total) || 0;
+    total += n;
+    if (row.resultado_id === resultadoId) same += n;
   }
+  if (total === 0) return null;
+
+  return { percent: (same / total) * 100, total };
 }
 
 /*
