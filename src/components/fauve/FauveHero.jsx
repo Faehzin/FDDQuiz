@@ -32,13 +32,11 @@ const FILLS = [
 
 const SUN_STEPS = [
   'radial-gradient(circle at 38% 34%, #fffbe0 0%, var(--fv-limao) 32%, var(--fv-ouro) 58%, var(--fv-rosa-forte) 100%)',
-  'radial-gradient(circle at 38% 34%, #fff3c4 0%, var(--fv-ouro) 34%, #ff9a3d 60%, var(--fv-rosa-forte) 100%)',
   'radial-gradient(circle at 38% 34%, #ffd7a8 0%, #ff9a3d 30%, var(--fv-rosa-forte) 62%, var(--fv-violeta) 100%)',
-  'radial-gradient(circle at 38% 34%, #ffb3d9 0%, var(--fv-rosa-forte) 34%, var(--fv-violeta) 68%, #22137a 100%)',
   'radial-gradient(circle at 38% 34%, #c9a8ff 0%, var(--fv-violeta) 36%, #22137a 72%, #0c0530 100%)',
 ];
 const TAPS_TO_CHAOS = SUN_STEPS.length;
-const HINTS = ['toque no sol', 'de novo…', 'ele está apagando', 'mais uma vez', 'última chance de parar'];
+const HINTS = ['toque no sol', 'ele está apagando', 'última chance de parar'];
 const CHAOS_RAYS = ['var(--fv-violeta)', 'var(--fv-rosa-forte)', 'var(--fv-ciano)', '#b48cff'];
 
 /**

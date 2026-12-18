@@ -19,9 +19,9 @@ function App() {
         <Route
           path="/quizes"
           element={
-            <Layout>
+            <FauveQuizLayout sair="Voltar ao início" largura="max-w-5xl">
               <Home />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route
@@ -43,17 +43,17 @@ function App() {
         <Route
           path="/resultado"
           element={
-            <Layout>
+            <FauveQuizLayout sair="Voltar ao início">
               <Result />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route
           path="/resultado/:kind/:slug"
           element={
-            <Layout>
+            <FauveQuizLayout sair="Voltar ao início">
               <SharedResult />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route path="/mapa" element={<MapaMundi />} />

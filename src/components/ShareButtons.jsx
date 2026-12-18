@@ -77,7 +77,7 @@ export default function ShareButtons({ generateFile, download, shareUrl }) {
             disabled={busyKey !== null}
             aria-label={`Compartilhar no ${label}`}
             title={`Compartilhar no ${label}`}
-            className="btn btn-circle border-fdd-gold bg-fdd-gold/10 text-fdd-gold-light transition hover:bg-fdd-gold/25 disabled:opacity-50"
+            className="grid h-12 w-12 place-items-center rounded-full bg-[var(--fv-rosa-claro)] text-[var(--fv-ultramar)] shadow-[4px_4px_0_var(--fv-ciano)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--fv-rosa-forte)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--fv-ciano)] disabled:opacity-50"
           >
             {busyKey === key ? (
               <span className="loading loading-spinner loading-xs" />
@@ -87,7 +87,7 @@ export default function ShareButtons({ generateFile, download, shareUrl }) {
           </button>
         ))}
       </div>
-      {hint && <p className="max-w-xs text-center text-xs text-fdd-cream-dark">{hint}</p>}
+      {hint && <p className="max-w-xs text-center text-sm text-[var(--fv-rosa-claro)]/80">{hint}</p>}
     </div>
   );
 }

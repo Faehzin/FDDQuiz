@@ -5,7 +5,6 @@ import ResultDetail from '../components/ResultDetail';
 import ShareSection from '../components/ShareSection';
 import ResultStat from '../components/ResultStat';
 import ResultLinkShare from '../components/ResultLinkShare';
-import LaurelDivider from '../components/LaurelDivider';
 import { godImageMap, orgImageMap } from '../lib/assetImages';
 import { staggerContainer, fadeUp } from '../lib/motionVariants';
 
@@ -20,22 +19,22 @@ export default function Result() {
         initial="hidden"
         animate="show"
       >
-        <motion.h1 variants={fadeUp} className="font-display text-2xl text-fdd-cream sm:text-3xl">
+        <motion.h1 variants={fadeUp} className="fv-display fv-title-shadow text-[clamp(2rem,5vw,3rem)] leading-tight text-[var(--fv-rosa-claro)]">
           Você ainda não descobriu o destino que as Moiras traçaram para você!
         </motion.h1>
-        <motion.p variants={fadeUp} className="text-sm text-fdd-cream-dark">
+        <motion.p variants={fadeUp} className="text-lg text-[var(--fv-rosa-claro)]/85">
           Responda a um dos quizzes para revelar seu resultado abaixo.
         </motion.p>
         <motion.div variants={fadeUp} className="flex flex-col gap-3 sm:flex-row">
           <Link
             to="/quiz/deuses"
-            className="rounded-full border-2 border-fdd-gold-dark bg-fdd-gold px-6 py-2 font-display text-sm text-fdd-ink transition hover:bg-fdd-gold-light"
+            className="fv-btn fv-btn-ouro"
           >
             Fazer quiz de Parentes Divinos
           </Link>
           <Link
             to="/quiz/organizacoes"
-            className="rounded-full border-2 border-fdd-gold-dark bg-fdd-gold px-6 py-2 font-display text-sm text-fdd-ink transition hover:bg-fdd-gold-light"
+            className="fv-btn fv-btn-ouro"
           >
             Fazer quiz das organizações
           </Link>
@@ -46,17 +45,16 @@ export default function Result() {
 
   return (
     <motion.div
-      className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-10 py-8"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-12 py-6"
       variants={staggerContainer}
       initial="hidden"
       animate="show"
     >
       <motion.div variants={fadeUp} className="text-center">
-        <p className="text-xs uppercase tracking-[0.4em] text-fdd-gold-light">Seu destino</p>
-        <h1 className="mt-3 font-display text-3xl text-fdd-cream fdd-glow-text sm:text-4xl">
+        <p className="fv-hand -rotate-1 text-3xl text-[var(--fv-limao)] sm:text-4xl">Seu destino</p>
+        <h1 className="fv-display fv-title-shadow mt-2 text-[clamp(2.4rem,6vw,4rem)] leading-[1.02] text-[var(--fv-rosa-claro)]">
           O que os fios revelam
         </h1>
-        <LaurelDivider className="mx-auto mt-4 h-6 w-40 text-fdd-gold" />
       </motion.div>
 
       {godResult && (
@@ -82,6 +80,8 @@ export default function Result() {
             entity={orgResult.entity}
             subtitulo={orgResult.entity.foco}
             imageSrc={orgImageMap[orgResult.entity.id]}
+            sombra="var(--fv-violeta)"
+            anel="var(--fv-ciano)"
             retryTo="/quiz/organizacoes"
             retryLabel="Refazer este quiz"
           >
@@ -95,7 +95,7 @@ export default function Result() {
         <motion.div variants={fadeUp}>
           <Link
             to="/quiz/deuses"
-            className="text-xs uppercase tracking-[0.2em] text-fdd-cream-dark underline decoration-fdd-gold-dark underline-offset-4 hover:text-fdd-gold-light"
+            className="font-semibold text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-[6px] hover:text-[var(--fv-rosa-claro)]"
           >
             Ainda falta descobrir seu parente divino →
           </Link>
@@ -105,7 +105,7 @@ export default function Result() {
         <motion.div variants={fadeUp}>
           <Link
             to="/quiz/organizacoes"
-            className="text-xs uppercase tracking-[0.2em] text-fdd-cream-dark underline decoration-fdd-gold-dark underline-offset-4 hover:text-fdd-gold-light"
+            className="font-semibold text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-[6px] hover:text-[var(--fv-rosa-claro)]"
           >
             Ainda falta descobrir sua organização →
           </Link>
@@ -113,10 +113,8 @@ export default function Result() {
       )}
 
       {godResult && orgResult && (
-        <motion.div variants={fadeUp} className="w-full border-t border-fdd-gold-dark/30 pt-10">
-          <p className="mb-6 text-center text-xs uppercase tracking-[0.3em] text-fdd-gold-light">
-            Card compartilhável
-          </p>
+        <motion.div variants={fadeUp} className="w-full pt-4">
+          <p className="fv-hand mb-8 rotate-1 text-center text-3xl text-[var(--fv-limao)]">Card compartilhável</p>
           <ShareSection god={godResult.entity} org={orgResult.entity} />
         </motion.div>
       )}
@@ -125,7 +123,7 @@ export default function Result() {
         <Link
           to="/mapa"
           viewTransition
-          className="text-xs uppercase tracking-[0.2em] text-fdd-cream-dark underline decoration-fdd-gold-dark underline-offset-4 hover:text-fdd-gold-light"
+          className="font-semibold text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-[6px] hover:text-[var(--fv-rosa-claro)]"
         >
           Explorar o Mapa Mundi →
         </Link>

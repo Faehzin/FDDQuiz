@@ -2,7 +2,6 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ResultDetail from '../components/ResultDetail';
 import ResultStat from '../components/ResultStat';
-import LaurelDivider from '../components/LaurelDivider';
 import { godImageMap, orgImageMap } from '../lib/assetImages';
 import { RESULT_KINDS, findResult } from '../lib/resultLinks';
 import { staggerContainer, fadeUp } from '../lib/motionVariants';
@@ -22,17 +21,16 @@ export default function SharedResult() {
 
   return (
     <motion.div
-      className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-10 py-8"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-12 py-6"
       variants={staggerContainer}
       initial="hidden"
       animate="show"
     >
       <motion.div variants={fadeUp} className="text-center">
-        <p className="text-xs uppercase tracking-[0.4em] text-fdd-gold-light">Te mandaram um resultado</p>
-        <h1 className="mt-3 font-display text-3xl text-fdd-cream fdd-glow-text sm:text-4xl">
+        <p className="fv-hand -rotate-1 text-3xl text-[var(--fv-limao)] sm:text-4xl">Te mandaram um resultado</p>
+        <h1 className="fv-display fv-title-shadow mt-2 text-[clamp(2.4rem,6vw,4rem)] leading-[1.02] text-[var(--fv-rosa-claro)]">
           Um destino foi revelado
         </h1>
-        <LaurelDivider className="mx-auto mt-4 h-6 w-40 text-fdd-gold" />
       </motion.div>
 
       <motion.div variants={fadeUp} className="w-full">
@@ -41,18 +39,20 @@ export default function SharedResult() {
           entity={entity}
           subtitulo={isGod ? entity.dominio : entity.foco}
           imageSrc={(isGod ? godImageMap : orgImageMap)[entity.id]}
+          sombra={isGod ? 'var(--fv-rosa-forte)' : 'var(--fv-violeta)'}
+          anel={isGod ? 'var(--fv-limao)' : 'var(--fv-ciano)'}
         >
           <ResultStat tipoQuiz={tipoQuiz} entity={entity} />
         </ResultDetail>
       </motion.div>
 
       <motion.div variants={fadeUp} className="flex flex-col items-center gap-3 text-center">
-        <p className="text-sm text-fdd-cream-dark">
+        <p className="text-lg text-[var(--fv-rosa-claro)]/85">
           {isGod ? 'E você, de qual deus é filho?' : 'E você, de qual organização faria parte?'}
         </p>
         <Link
           to={quizPath}
-          className="rounded-full border-2 border-fdd-gold-dark bg-fdd-gold px-6 py-2 font-display text-sm text-fdd-ink transition hover:bg-fdd-gold-light"
+          className="fv-btn fv-btn-ouro"
         >
           {isGod ? 'Descobrir meu parente divino' : 'Descobrir minha organização'}
         </Link>

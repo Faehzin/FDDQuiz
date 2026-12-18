@@ -15,7 +15,7 @@ export default function ShareSection({ god, org }) {
         type="button"
         onClick={download}
         disabled={generating}
-        className="btn rounded-full border-2 border-fdd-gold bg-fdd-gold/10 px-6 font-display text-sm tracking-wide text-fdd-gold-light hover:bg-fdd-gold/20 disabled:opacity-50"
+        className="fv-btn fv-btn-ouro disabled:opacity-50"
       >
         {generating ? 'Gerando...' : 'Baixar card'}
       </button>
@@ -23,7 +23,7 @@ export default function ShareSection({ god, org }) {
       <ShareButtons generateFile={generateFile} download={download} shareUrl={resultUrl('deus', god.id)} />
 
       {error && (
-        <p className="text-xs text-fdd-cream-dark">
+        <p className="text-sm text-[var(--fv-rosa-claro)]/80">
           Não foi possível gerar a imagem agora — tente novamente.
         </p>
       )}

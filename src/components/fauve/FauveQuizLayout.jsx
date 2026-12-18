@@ -11,8 +11,8 @@ const QUIZ_STARS = [
   [50, 92, 9, 'var(--fv-rosa-claro)', 2.4],
 ];
 
-/** Moldura dos quizzes no estilo da landing: noite pintada, sol girando ao fundo. */
-export default function FauveQuizLayout({ titulo, children }) {
+/** Moldura dos quizzes e dos resultados no estilo da landing: noite pintada, sol girando ao fundo. */
+export default function FauveQuizLayout({ titulo, children, sair = 'Sair do quiz', largura = 'max-w-3xl' }) {
   const chaos = useChaos();
   return (
     <div className="fv min-h-svh" data-chaos={chaos ? 'on' : 'off'}>
@@ -28,11 +28,11 @@ export default function FauveQuizLayout({ titulo, children }) {
             Filhos <span className="text-[var(--fv-limao)]">do</span> Destino
           </Link>
           <Link to="/" className="fv-nav-link">
-            Sair do quiz
+            {sair}
           </Link>
         </header>
 
-        <main className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 pb-16 sm:px-8">
+        <main className={`relative z-10 mx-auto flex w-full ${largura} flex-1 flex-col px-5 pb-16 sm:px-8`}>
           {titulo && <p className="fv-hand mt-2 -rotate-1 text-3xl text-[var(--fv-limao)] sm:text-4xl">{titulo}</p>}
           {children}
         </main>

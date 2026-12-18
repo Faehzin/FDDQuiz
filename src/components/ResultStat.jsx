@@ -33,8 +33,8 @@ export default function ResultStat({ tipoQuiz, entity }) {
       : `dos jogadores também caíram em ${entity.nome}`;
 
   return (
-    <p className="mt-5 rounded-full border border-fdd-gold-dark/40 bg-fdd-gold/10 px-4 py-1.5 text-sm text-fdd-ink/80">
-      <span className="font-display font-semibold text-fdd-gold-dark">{formatPercent(stat.percent)}</span> {texto}
+    <p className="mt-6 inline-flex items-baseline gap-2 rounded-full bg-[var(--fv-limao)] px-5 py-2 text-sm font-medium text-[var(--fv-ultramar)] shadow-[4px_4px_0_var(--fv-ciano)]">
+      <span className="fv-display text-xl leading-none">{formatPercent(stat.percent)}</span> {texto}
     </p>
   );
 }
