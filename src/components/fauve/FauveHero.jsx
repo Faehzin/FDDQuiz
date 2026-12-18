@@ -98,7 +98,7 @@ export default function FauveHero() {
     <section className="fv-night fv-grain relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24">
       <Sparkles stars={HERO_STARS} />
       <BrushStroke
-        className="pointer-events-none absolute -left-24 top-24 h-40 w-[60rem] max-w-none opacity-60"
+        className="pointer-events-none absolute -left-24 top-20 h-44 w-[56rem] max-w-none opacity-55"
         color="var(--fv-violeta)"
         width={60}
         d="M10 80 C 120 10, 250 120, 390 40"
@@ -113,9 +113,9 @@ export default function FauveHero() {
             RPG de mesa · mitologia grega
           </motion.p>
 
-          <motion.h1 variants={fadeUp} className="fv-display fv-title-shadow mt-6 text-[clamp(3.4rem,11vw,7.5rem)] text-[var(--fv-rosa-claro)]">
+          <motion.h1 variants={fadeUp} className="fv-display fv-title-shadow mt-6 text-[clamp(3.2rem,10.5vw,6.4rem)] text-[var(--fv-rosa-claro)]">
             Filhos
-            <span className="block pl-[0.6em] text-[var(--fv-limao)]">do Destino</span>
+            <span className="block whitespace-nowrap pl-[0.45em] text-[var(--fv-limao)]">do Destino</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="fv-display mt-6 max-w-xl text-[clamp(1.5rem,3.4vw,2.1rem)] leading-tight text-[var(--fv-rosa)]">

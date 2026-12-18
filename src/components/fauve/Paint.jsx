@@ -8,16 +8,25 @@ export function FauveDefs() {
     <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }} focusable="false">
       <defs>
         {/* Borda irregular, como tinta que escorreu do pincel */}
-        <filter id="fv-rough" x="-10%" y="-20%" width="120%" height="140%">
+        <filter id="fv-rough" x="-15%" y="-15%" width="130%" height="130%">
           <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="7" result="noise" />
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
         </filter>
-        {/* Borda irregular + fibras do pincel (faixas finas de transparência) */}
-        <filter id="fv-brush" x="-10%" y="-30%" width="120%" height="160%">
+        {/* Borda irregular + fibras do pincel (faixas finas de transparência).
+            Região em unidades do desenho: o traço grosso passa da caixa da linha. */}
+        <filter id="fv-brush" filterUnits="userSpaceOnUse" x="-60" y="-80" width="520" height="280">
           <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="warp" />
-          <feDisplacementMap in="SourceGraphic" in2="warp" scale="16" xChannelSelector="R" yChannelSelector="G" result="shape" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.55" numOctaves="2" seed="11" result="fibers" />
-          <feColorMatrix in="fibers" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="fiberAlpha" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="14" xChannelSelector="R" yChannelSelector="G" result="shape" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.01 0.35" numOctaves="2" seed="11" result="fibers" />
+          <feColorMatrix in="fibers" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="fiberAlpha" />
+          <feComposite in="shape" in2="fiberAlpha" operator="in" />
+        </filter>
+        {/* Mesmo efeito para as faixas largas entre seções (desenho de 1440 x 160) */}
+        <filter id="fv-brush-band" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1520" height="240">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="warp" />
+          <feDisplacementMap in="SourceGraphic" in2="warp" scale="12" xChannelSelector="R" yChannelSelector="G" result="shape" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.3" numOctaves="2" seed="9" result="fibers" />
+          <feColorMatrix in="fibers" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.5" result="fiberAlpha" />
           <feComposite in="shape" in2="fiberAlpha" operator="in" />
         </filter>
       </defs>
@@ -32,7 +41,10 @@ export function FauveDefs() {
 export function BrushStroke({ d = 'M10 70 C 90 20, 200 110, 390 45', color = 'var(--fv-rosa)', width = 34, className = '', style, opacity = 0.9 }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className={className} style={style}>
-      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" opacity={opacity} filter="url(#fv-brush)" />
+      <g filter="url(#fv-brush)">
+        <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" opacity={opacity} />
+        <path d={d} fill="none" stroke={color} strokeWidth={width * 0.45} strokeLinecap="round" opacity={opacity * 0.6} transform="translate(6 -7)" />
+      </g>
     </svg>
   );
 }
@@ -64,8 +76,8 @@ export function PaintBand({ from = 'var(--fv-ultramar)', to = 'var(--fv-rosa-cla
         style={flip ? { transform: 'scaleX(-1)' } : undefined}
       >
         <path d="M0 0 H1440 V40 C 1180 110, 900 20, 640 70 C 400 115, 180 40, 0 80 Z" fill={from} />
-        <path d="M0 78 C 200 40, 380 112, 640 72 C 900 28, 1150 118, 1440 46" fill="none" stroke="var(--fv-rosa)" strokeWidth="22" strokeLinecap="round" filter="url(#fv-brush)" />
-        <path d="M0 102 C 260 60, 470 132, 720 96 C 980 60, 1210 130, 1440 82" fill="none" stroke="var(--fv-limao)" strokeWidth="14" strokeLinecap="round" filter="url(#fv-brush)" />
+        <path d="M0 78 C 200 40, 380 112, 640 72 C 900 28, 1150 118, 1440 46" fill="none" stroke="var(--fv-rosa)" strokeWidth="22" strokeLinecap="round" filter="url(#fv-brush-band)" />
+        <path d="M0 102 C 260 60, 470 132, 720 96 C 980 60, 1210 130, 1440 82" fill="none" stroke="var(--fv-limao)" strokeWidth="14" strokeLinecap="round" filter="url(#fv-brush-band)" />
         <path d="M0 124 C 300 96, 560 150, 820 120 C 1060 92, 1260 140, 1440 112" fill="none" stroke="var(--fv-ciano)" strokeWidth="6" strokeLinecap="round" opacity="0.9" />
       </svg>
     </div>
