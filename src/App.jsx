@@ -9,6 +9,7 @@ import Result from './pages/Result';
 import SharedResult from './pages/SharedResult';
 import MapaMundi from './pages/MapaMundi';
 import Profecias from './pages/Profecias';
+import Estatisticas from './pages/Estatisticas';
 
 function App() {
   return (
@@ -52,6 +53,14 @@ function App() {
           element={
             <Layout>
               <SharedResult />
+            </Layout>
+          }
+        />
+        <Route
+          path="/estatisticas"
+          element={
+            <Layout>
+              <Estatisticas />
             </Layout>
           }
         />

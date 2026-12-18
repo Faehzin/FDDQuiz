@@ -56,6 +56,12 @@ export default function SharedResult() {
         >
           {isGod ? 'Descobrir meu parente divino' : 'Descobrir minha organização'}
         </Link>
+        <Link
+          to="/estatisticas"
+          className="text-xs uppercase tracking-[0.2em] text-fdd-cream-dark underline decoration-fdd-gold-dark underline-offset-4 hover:text-fdd-gold-light"
+        >
+          Ver o ranking dos jogadores
+        </Link>
       </motion.div>
     </motion.div>
   );

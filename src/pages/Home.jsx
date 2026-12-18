@@ -96,6 +96,12 @@ export default function Home() {
       >
         Já respondi — ver meu resultado
       </Link>
+      <Link
+        to="/estatisticas"
+        className="-mt-6 text-xs uppercase tracking-[0.3em] text-fdd-cream-dark underline decoration-fdd-gold-dark underline-offset-4 hover:text-fdd-gold-light"
+      >
+        Ver o ranking dos jogadores
+      </Link>
     </div>
   );
 }
