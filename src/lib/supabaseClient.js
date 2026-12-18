@@ -117,6 +117,31 @@ export async function fetchResultShare(tipoQuiz, resultadoId) {
   return { percent: (same / total) * 100, total };
 }
 
+/**
+ * Ranking de um quiz inteiro: quantos jogadores caíram em cada resultado.
+ * Usa a mesma função `quiz_result_counts` (e o mesmo cache) de fetchResultShare.
+ *
+ * @param {'deuses' | 'organizacoes'} tipoQuiz
+ * @returns {Promise<{ total: number, counts: Record<string, number> } | null>}
+ */
+export async function fetchResultCounts(tipoQuiz) {
+  if (!supabase) return null;
+
+  const rows = await loadCounts(tipoQuiz);
+  if (!rows) return null;
+
+  const counts = {};
+  let total = 0;
+  for (const row of rows) {
+    const n = Number(row.total) || 0;
+    counts[row.resultado_id] = (counts[row.resultado_id] ?? 0) + n;
+    total += n;
+  }
+  if (total === 0) return null;
+
+  return { total, counts };
+}
+
 /*
  * Tabela `profecias` (criar manualmente no Supabase):
  *

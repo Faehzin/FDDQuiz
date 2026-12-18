@@ -10,6 +10,7 @@ import Result from './pages/Result';
 import SharedResult from './pages/SharedResult';
 import MapaMundi from './pages/MapaMundi';
 import Profecias from './pages/Profecias';
+import Estatisticas from './pages/Estatisticas';
 
 function App() {
   return (
@@ -53,6 +54,14 @@ function App() {
           element={
             <FauveQuizLayout sair="Voltar ao início">
               <SharedResult />
+            </FauveQuizLayout>
+          }
+        />
+        <Route
+          path="/estatisticas"
+          element={
+            <FauveQuizLayout sair="Voltar ao início">
+              <Estatisticas />
             </FauveQuizLayout>
           }
         />

@@ -83,6 +83,14 @@ export default function Home() {
           Já respondi — ver meu resultado
         </Link>
       </motion.p>
+      <motion.p variants={fadeUp} className="mt-4 text-center">
+        <Link
+          to="/estatisticas"
+          className="font-semibold text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-[6px] hover:text-[var(--fv-rosa-claro)]"
+        >
+          Ver o ranking dos jogadores
+        </Link>
+      </motion.p>
     </motion.div>
   );
 }
