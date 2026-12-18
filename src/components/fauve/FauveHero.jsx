@@ -95,13 +95,13 @@ function DivineOrbit() {
 
 export default function FauveHero() {
   return (
-    <section className="fv-night fv-grain relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24">
+    <section className="fv-night fv-grain relative overflow-hidden pt-28 pb-24 sm:pt-32 sm:pb-32">
       <Sparkles stars={HERO_STARS} />
       <BrushStroke
         className="pointer-events-none absolute -left-24 top-20 h-44 w-[56rem] max-w-none opacity-55"
         color="var(--fv-violeta)"
         width={60}
-        d="M10 80 C 120 10, 250 120, 390 40"
+        d="M40 80 C 140 20, 250 115, 360 45"
       />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">

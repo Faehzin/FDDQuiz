@@ -21,15 +21,15 @@ export default function Landing() {
       <FauveNav />
       <main>
         <FauveHero />
-        <PaintBand from="#3a0f8f" to="var(--fv-rosa-claro)" />
+        <PaintBand to="var(--fv-rosa-claro)" />
         <UniversoSection />
-        <PaintBand from="var(--fv-rosa-claro)" to="#ff5fae" flip />
+        <PaintBand to="#ff5fae" flip />
         <MundoSection />
-        <PaintBand from="#8a2be2" to="var(--fv-rosa-claro)" />
+        <PaintBand to="var(--fv-rosa-claro)" />
         <QuizSection />
-        <PaintBand from="var(--fv-rosa-claro)" to="#00b8e6" flip />
+        <PaintBand to="#00b8e6" flip />
         <CampanhaSection />
-        <PaintBand from="var(--fv-ultramar-fundo)" to="#2a16a0" />
+        <PaintBand to="#2a16a0" />
       </main>
       <FauveFooter />
     </div>

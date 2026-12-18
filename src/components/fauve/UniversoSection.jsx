@@ -28,7 +28,7 @@ const PILLARS = [
 export default function UniversoSection() {
   return (
     <section id="universo" className="fv-day fv-grain relative scroll-mt-6 overflow-hidden py-20 sm:py-28">
-      <PaintBlob color="var(--fv-limao)" className="pointer-events-none absolute -right-24 -top-16 h-80 w-96 opacity-60" opacity={0.55} />
+      <PaintBlob color="var(--fv-limao)" className="pointer-events-none absolute -right-24 top-16 h-80 w-96 opacity-60" opacity={0.55} />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>

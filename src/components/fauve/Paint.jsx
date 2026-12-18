@@ -40,7 +40,7 @@ export function FauveDefs() {
  */
 export function BrushStroke({ d = 'M10 70 C 90 20, 200 110, 390 45', color = 'var(--fv-rosa)', width = 34, className = '', style, opacity = 0.9 }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className={className} style={style}>
+    <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" className={className} style={{ overflow: 'visible', ...style }}>
       <g filter="url(#fv-brush)">
         <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" opacity={opacity} />
         <path d={d} fill="none" stroke={color} strokeWidth={width * 0.45} strokeLinecap="round" opacity={opacity * 0.6} transform="translate(6 -7)" />
@@ -56,7 +56,7 @@ export function PaintBlob({ color = 'var(--fv-ciano)', className = '', style, op
     'M190 25 C 300 40, 370 120, 330 200 C 300 260, 190 285, 110 240 C 40 200, 15 120, 70 70 C 105 40, 150 22, 190 25 Z',
   ];
   return (
-    <svg aria-hidden="true" viewBox="0 0 400 300" className={className} style={style}>
+    <svg aria-hidden="true" viewBox="0 0 400 300" className={className} style={{ overflow: 'visible', ...style }}>
       <path d={shapes[variant % shapes.length]} fill={color} opacity={opacity} filter="url(#fv-rough)" />
     </svg>
   );
@@ -64,18 +64,19 @@ export function PaintBlob({ color = 'var(--fv-ciano)', className = '', style, op
 
 /**
  * Transição entre seções: três faixas onduladas de cor (rosa, ouro, ciano)
- * pintadas por cima da emenda. `from` é a cor do fundo de cima, `to` a de baixo.
+ * pintadas por cima da emenda. Fica sobreposta ao fim da seção de cima, que
+ * aparece por trás da onda; `to` é a cor do topo da seção de baixo.
  */
-export function PaintBand({ from = 'var(--fv-ultramar)', to = 'var(--fv-rosa-claro)', flip = false }) {
+export function PaintBand({ to = 'var(--fv-rosa-claro)', flip = false }) {
   return (
-    <div aria-hidden="true" className="relative -my-px h-20 w-full sm:h-28" style={{ background: to }}>
+    <div aria-hidden="true" className="pointer-events-none relative z-10 -mt-16 h-20 w-full sm:-mt-24 sm:h-28">
       <svg
         viewBox="0 0 1440 160"
         preserveAspectRatio="none"
         className="absolute inset-0 h-full w-full"
-        style={flip ? { transform: 'scaleX(-1)' } : undefined}
+        style={{ overflow: 'visible', ...(flip ? { transform: 'scaleX(-1)' } : {}) }}
       >
-        <path d="M0 0 H1440 V40 C 1180 110, 900 20, 640 70 C 400 115, 180 40, 0 80 Z" fill={from} />
+        <path d="M0 80 C 180 40, 400 115, 640 70 C 900 20, 1180 110, 1440 40 V161 H0 Z" fill={to} />
         <path d="M0 78 C 200 40, 380 112, 640 72 C 900 28, 1150 118, 1440 46" fill="none" stroke="var(--fv-rosa)" strokeWidth="22" strokeLinecap="round" filter="url(#fv-brush-band)" />
         <path d="M0 102 C 260 60, 470 132, 720 96 C 980 60, 1210 130, 1440 82" fill="none" stroke="var(--fv-limao)" strokeWidth="14" strokeLinecap="round" filter="url(#fv-brush-band)" />
         <path d="M0 124 C 300 96, 560 150, 820 120 C 1060 92, 1260 140, 1440 112" fill="none" stroke="var(--fv-ciano)" strokeWidth="6" strokeLinecap="round" opacity="0.9" />
