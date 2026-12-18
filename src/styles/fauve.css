@@ -1,0 +1,237 @@
+/*
+ * Fauvismo Digital — estética da landing nova.
+ * Três cores da identidade: rosa #FF85C0, dourado-limão #FFE81F / #FFD700 e
+ * ciano #00E5FF. As "sombras" nunca são pretas nem cinzas: o tom escuro da
+ * página é um ultramar (#22137a), e toda sombra é colorida.
+ * Tudo aqui vive dentro de .fv pra não vazar nas outras páginas do site.
+ */
+.fv {
+  --fv-rosa: #ff85c0;
+  --fv-rosa-forte: #ff3d9a;
+  --fv-rosa-claro: #fff0f7;
+  --fv-ouro: #ffd700;
+  --fv-limao: #ffe81f;
+  --fv-ciano: #00e5ff;
+  --fv-ultramar: #22137a;
+  --fv-ultramar-fundo: #170b5c;
+  --fv-violeta: #7a2ff7;
+  --fv-coral: #ff6b5e;
+
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--fv-ultramar);
+  background: var(--fv-rosa-claro);
+  overflow-x: clip;
+  color-scheme: light;
+}
+
+.fv .fv-display {
+  font-family: "Gloock", "Cinzel", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+.fv .fv-hand {
+  font-family: "Caveat", "Segoe Print", cursive;
+}
+
+/* Textura de grão de papel/guache por cima de qualquer seção */
+.fv-grain {
+  position: relative;
+  isolation: isolate;
+}
+.fv-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.9 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fundo noturno da hero: ultramar com luz dourada e rosa */
+.fv-night {
+  background:
+    radial-gradient(60% 55% at 72% 38%, rgba(255, 215, 0, 0.55), transparent 62%),
+    radial-gradient(45% 50% at 12% 85%, rgba(255, 61, 154, 0.55), transparent 70%),
+    radial-gradient(40% 40% at 95% 95%, rgba(0, 229, 255, 0.4), transparent 70%),
+    linear-gradient(160deg, #2a16a0 0%, var(--fv-ultramar) 45%, #3a0f8f 100%);
+  color: var(--fv-rosa-claro);
+}
+
+.fv-sunset {
+  background:
+    radial-gradient(70% 60% at 85% 10%, rgba(255, 232, 31, 0.7), transparent 60%),
+    radial-gradient(60% 70% at 5% 100%, rgba(0, 229, 255, 0.45), transparent 65%),
+    linear-gradient(170deg, #ff5fae 0%, #e0379a 35%, #8a2be2 100%);
+  color: var(--fv-rosa-claro);
+}
+
+.fv-day {
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgba(0, 229, 255, 0.25), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, rgba(255, 215, 0, 0.3), transparent 70%),
+    var(--fv-rosa-claro);
+}
+
+.fv-sea {
+  background:
+    radial-gradient(55% 60% at 15% 15%, rgba(255, 133, 192, 0.55), transparent 65%),
+    radial-gradient(50% 55% at 90% 90%, rgba(255, 215, 0, 0.45), transparent 65%),
+    linear-gradient(200deg, #00b8e6 0%, #2a3fd6 45%, var(--fv-ultramar-fundo) 100%);
+  color: var(--fv-rosa-claro);
+}
+
+/* Título com "sombra" em duas cores deslocadas, como tinta registrada fora */
+.fv-title-shadow {
+  text-shadow:
+    0.045em 0.045em 0 var(--fv-ciano),
+    -0.03em -0.02em 0 var(--fv-rosa-forte);
+}
+.fv-title-shadow-soft {
+  text-shadow: 0.05em 0.05em 0 rgba(255, 61, 154, 0.55);
+}
+
+/* Botões */
+.fv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.7rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  will-change: transform;
+}
+.fv-btn:focus-visible {
+  outline: 3px solid var(--fv-ciano);
+  outline-offset: 3px;
+}
+.fv-btn-ouro {
+  background: var(--fv-limao);
+  color: var(--fv-ultramar);
+  box-shadow: 5px 5px 0 var(--fv-rosa-forte);
+}
+.fv-btn-ouro:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--fv-ciano);
+}
+.fv-btn-linha {
+  border: 2px solid currentColor;
+  box-shadow: 5px 5px 0 rgba(0, 229, 255, 0.85);
+}
+.fv-btn-linha:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--fv-limao);
+}
+.fv-btn-ultramar {
+  background: var(--fv-ultramar);
+  color: var(--fv-rosa-claro);
+  box-shadow: 5px 5px 0 var(--fv-ciano);
+}
+.fv-btn-ultramar:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--fv-rosa-forte);
+}
+
+/* Cartões: borda fina colorida, sombra sólida colorida */
+.fv-card {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1.5px solid var(--fv-c, var(--fv-ciano));
+  box-shadow: 7px 7px 0 var(--fv-s, var(--fv-rosa));
+  transform: rotate(var(--fv-tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fv-card:hover {
+  transform: translate(-3px, -3px) rotate(calc(var(--fv-tilt, 0deg) - 0.6deg));
+  box-shadow: 11px 11px 0 var(--fv-s, var(--fv-rosa));
+}
+
+/* Ícones (deuses e organizações) recoloridos pela máscara do PNG */
+.fv-mask {
+  display: block;
+  -webkit-mask: var(--fv-img) center / contain no-repeat;
+  mask: var(--fv-img) center / contain no-repeat;
+  background: var(--fv-fill, linear-gradient(135deg, var(--fv-limao), var(--fv-rosa)));
+}
+
+/* Estrelinhas cintilando */
+@keyframes fv-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+.fv-twinkle {
+  animation: fv-twinkle var(--fv-dur, 3.4s) ease-in-out infinite;
+  animation-delay: var(--fv-delay, 0s);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes fv-spin {
+  to { transform: rotate(360deg); }
+}
+.fv-orbit {
+  animation: fv-spin 70s linear infinite;
+}
+.fv-orbit-reverse {
+  animation: fv-spin 70s linear infinite reverse;
+}
+
+@keyframes fv-marquee {
+  to { transform: translateX(-50%); }
+}
+.fv-marquee {
+  display: flex;
+  width: max-content;
+  animation: fv-marquee 48s linear infinite;
+}
+.fv-marquee-wrap:hover .fv-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes fv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.fv-float {
+  animation: fv-float 6s ease-in-out infinite;
+}
+
+/* Sublinhado pintado à mão */
+.fv-underline {
+  background-image: linear-gradient(transparent 62%, rgba(255, 232, 31, 0.85) 62%, rgba(255, 232, 31, 0.85) 90%, transparent 90%);
+  padding-inline: 0.08em;
+}
+
+.fv-nav-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.fv-nav-link:hover {
+  opacity: 1;
+  color: var(--fv-limao);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-twinkle,
+  .fv-orbit,
+  .fv-orbit-reverse,
+  .fv-marquee,
+  .fv-float {
+    animation: none;
+  }
+  .fv-btn,
+  .fv-card {
+    transition: none;
+  }
+}
