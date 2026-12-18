@@ -1,4 +1,5 @@
 import '../styles/fauve.css';
+import { useChaos } from '../lib/useChaos';
 import { FauveDefs, PaintBand } from '../components/fauve/Paint';
 import FauveNav from '../components/fauve/FauveNav';
 import FauveHero from '../components/fauve/FauveHero';
@@ -15,21 +16,22 @@ import FauveFooter from '../components/fauve/FauveFooter';
  * dourado) continua em src/components/landing/, sem uso por enquanto.
  */
 export default function Landing() {
+  const chaos = useChaos();
   return (
-    <div className="fv min-h-svh">
+    <div className="fv min-h-svh" data-chaos={chaos ? 'on' : 'off'}>
       <FauveDefs />
       <FauveNav />
       <main>
         <FauveHero />
-        <PaintBand to="var(--fv-rosa-claro)" />
+        <PaintBand to="var(--fv-top-day)" />
         <UniversoSection />
-        <PaintBand to="#ff5fae" flip />
+        <PaintBand to="var(--fv-top-sunset)" flip />
         <MundoSection />
-        <PaintBand to="var(--fv-rosa-claro)" />
+        <PaintBand to="var(--fv-top-day)" />
         <QuizSection />
-        <PaintBand to="#00b8e6" flip />
+        <PaintBand to="var(--fv-top-sea)" flip />
         <CampanhaSection />
-        <PaintBand to="#2a16a0" />
+        <PaintBand to="var(--fv-top-night)" />
       </main>
       <FauveFooter />
     </div>

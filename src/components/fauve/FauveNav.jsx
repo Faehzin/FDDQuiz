@@ -35,13 +35,13 @@ export default function FauveNav() {
             href={SOCIAL_LINKS.fastplay}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-4 lg:inline"
+            className="hidden text-[0.95rem] font-medium text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-4 lg:inline"
           >
             Fastplay
           </a>
-          <Link to="/quizes" className="fv-btn fv-btn-ouro !px-5 !py-2.5 text-sm">
+          <a href="#quiz" className="fv-btn fv-btn-ouro !px-5 !py-2.5 text-sm">
             Fazer o quiz
-          </Link>
+          </a>
         </div>
       </div>
     </header>

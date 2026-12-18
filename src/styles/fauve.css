@@ -17,6 +17,13 @@
   --fv-violeta: #7a2ff7;
   --fv-coral: #ff6b5e;
 
+  /* Cor do topo de cada fundo: as faixas pintadas entre seções usam a mesma
+     cor, então a emenda some. O modo Chaos troca só estas variáveis. */
+  --fv-top-day: var(--fv-rosa-claro);
+  --fv-top-sunset: #ff5fae;
+  --fv-top-sea: #00b8e6;
+  --fv-top-night: #2a16a0;
+
   font-family: "Inter", system-ui, sans-serif;
   color: var(--fv-ultramar);
   background: var(--fv-rosa-claro);
@@ -57,7 +64,7 @@
     radial-gradient(60% 55% at 72% 38%, rgba(255, 215, 0, 0.55), transparent 62%),
     radial-gradient(45% 50% at 12% 85%, rgba(255, 61, 154, 0.55), transparent 70%),
     radial-gradient(40% 40% at 95% 95%, rgba(0, 229, 255, 0.4), transparent 70%),
-    linear-gradient(160deg, #2a16a0 0%, var(--fv-ultramar) 45%, #3a0f8f 100%);
+    linear-gradient(160deg, var(--fv-top-night) 0%, var(--fv-ultramar) 45%, #3a0f8f 100%);
   color: var(--fv-rosa-claro);
 }
 
@@ -65,7 +72,7 @@
   background:
     radial-gradient(70% 60% at 85% 32%, rgba(255, 232, 31, 0.7), transparent 60%),
     radial-gradient(60% 70% at 5% 100%, rgba(0, 229, 255, 0.45), transparent 65%),
-    linear-gradient(170deg, #ff5fae 0%, #e0379a 35%, #8a2be2 100%);
+    linear-gradient(170deg, var(--fv-top-sunset) 0%, #e0379a 35%, #8a2be2 100%);
   color: var(--fv-rosa-claro);
 }
 
@@ -73,14 +80,14 @@
   background:
     radial-gradient(50% 40% at 100% 28%, rgba(0, 229, 255, 0.25), transparent 70%),
     radial-gradient(45% 45% at 0% 100%, rgba(255, 215, 0, 0.3), transparent 70%),
-    var(--fv-rosa-claro);
+    var(--fv-top-day);
 }
 
 .fv-sea {
   background:
     radial-gradient(55% 60% at 15% 35%, rgba(255, 133, 192, 0.55), transparent 65%),
     radial-gradient(50% 55% at 90% 90%, rgba(255, 215, 0, 0.45), transparent 65%),
-    linear-gradient(200deg, #00b8e6 0%, #2a3fd6 45%, var(--fv-ultramar-fundo) 100%);
+    linear-gradient(200deg, var(--fv-top-sea) 0%, #2a3fd6 45%, var(--fv-ultramar-fundo) 100%);
   color: var(--fv-rosa-claro);
 }
 
@@ -114,7 +121,7 @@
 }
 .fv-btn-ouro {
   background: var(--fv-limao);
-  color: var(--fv-ultramar);
+  color: #22137a;
   box-shadow: 5px 5px 0 var(--fv-rosa-forte);
 }
 .fv-btn-ouro:hover {
@@ -130,7 +137,7 @@
   box-shadow: 8px 8px 0 var(--fv-limao);
 }
 .fv-btn-ultramar {
-  background: var(--fv-ultramar);
+  background: #22137a;
   color: var(--fv-rosa-claro);
   box-shadow: 5px 5px 0 var(--fv-ciano);
 }
@@ -202,6 +209,13 @@
 .fv-float {
   animation: fv-float 6s ease-in-out infinite;
 }
+@keyframes fv-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+.fv-float-slow {
+  animation: fv-float-slow 8s ease-in-out infinite;
+}
 
 /* Sublinhado pintado à mão */
 .fv-underline {
@@ -210,10 +224,8 @@
 }
 
 .fv-nav-link {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
   opacity: 0.85;
   transition: opacity 0.15s ease, color 0.15s ease;
 }
@@ -222,16 +234,169 @@
   color: var(--fv-limao);
 }
 
+/* Cartão do elenco: vira e mostra quem joga com o personagem */
+.fv-flip {
+  perspective: 1200px;
+}
+.fv-flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fv-flip.is-flipped .fv-flip-inner {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .fv-flip:hover .fv-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+.fv-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.fv-flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+/* dentro do card que vira, a inclinação fica no botão e não em cada face */
+.fv-flip {
+  transform: rotate(var(--fv-tilt, 0deg));
+}
+.fv-flip .fv-card,
+.fv-flip .fv-card:hover {
+  transform: none;
+}
+.fv-flip .fv-flip-back,
+.fv-flip .fv-flip-back:hover {
+  transform: rotateY(180deg);
+}
+.fv-flip:focus-visible {
+  outline: 3px solid var(--fv-limao);
+  outline-offset: 6px;
+  border-radius: 1.5rem;
+}
+
+/* Sol que cede quando tocam nele várias vezes */
+@keyframes fv-wobble {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+  25% { transform: translate(-50%, -50%) scale(0.92) rotate(-6deg); }
+  55% { transform: translate(-50%, -50%) scale(1.06) rotate(4deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+.fv-sun-hit {
+  animation: fv-wobble 0.45s ease-out;
+}
+@keyframes fv-chaos-in {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.6); filter: blur(10px); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+.fv-chaos-in {
+  animation: fv-chaos-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Escuridão que se espalha a partir do sol (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: fv-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes fv-reveal {
+  from { clip-path: circle(0 at var(--fv-vt-x, 50%) var(--fv-vt-y, 30%)); }
+  to { clip-path: circle(150vmax at var(--fv-vt-x, 50%) var(--fv-vt-y, 30%)); }
+}
+
+/*
+ * Modo Chaos: a página inteira vai pra noite. Continua colorida e pintada
+ * (nada de preto ou cinza): ultramar bem fundo, violeta e magenta.
+ */
+.fv[data-chaos="on"] {
+  --fv-top-day: #170a44;
+  --fv-top-sunset: #3d0b57;
+  --fv-top-sea: #071d48;
+  --fv-top-night: #0c0530;
+  color-scheme: dark;
+  background: #0c0530;
+}
+.fv[data-chaos="on"] .fv-night {
+  background:
+    radial-gradient(55% 50% at 72% 38%, rgba(122, 47, 247, 0.55), transparent 62%),
+    radial-gradient(45% 50% at 12% 85%, rgba(255, 61, 154, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 95% 95%, rgba(0, 229, 255, 0.22), transparent 70%),
+    linear-gradient(160deg, var(--fv-top-night) 0%, #120840 50%, #1d0a4f 100%);
+}
+.fv[data-chaos="on"] .fv-day {
+  --fv-ultramar: #fff0f7;
+  color: #fff0f7;
+  background:
+    radial-gradient(50% 40% at 100% 28%, rgba(0, 229, 255, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, rgba(255, 61, 154, 0.2), transparent 70%),
+    var(--fv-top-day);
+}
+.fv[data-chaos="on"] .fv-day .fv-paper {
+  background-color: #23115f;
+}
+.fv[data-chaos="on"] .fv-sunset {
+  background:
+    radial-gradient(70% 60% at 85% 32%, rgba(255, 61, 154, 0.4), transparent 60%),
+    radial-gradient(60% 70% at 5% 100%, rgba(0, 229, 255, 0.22), transparent 65%),
+    linear-gradient(170deg, var(--fv-top-sunset) 0%, #2a0a4c 45%, #150845 100%);
+}
+.fv[data-chaos="on"] .fv-sea {
+  background:
+    radial-gradient(55% 60% at 15% 35%, rgba(122, 47, 247, 0.4), transparent 65%),
+    radial-gradient(50% 55% at 90% 90%, rgba(255, 61, 154, 0.25), transparent 65%),
+    linear-gradient(200deg, var(--fv-top-sea) 0%, #0d1452 45%, #070428 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fv-flip-inner,
+  .fv-sun-hit,
+  .fv-chaos-in {
+    transition: none;
+    animation: none;
+  }
   .fv-twinkle,
   .fv-orbit,
   .fv-orbit-reverse,
   .fv-marquee,
-  .fv-float {
+  .fv-float,
+  .fv-float-slow {
     animation: none;
   }
   .fv-btn,
   .fv-card {
+    transition: none;
+  }
+}
+
+/* Respostas dos quizzes */
+.fv-option {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.fv-option:hover,
+.fv-option:focus-visible {
+  background-color: var(--fv-limao);
+  border-color: var(--fv-ultramar);
+  box-shadow: 5px 5px 0 var(--fv-dot, var(--fv-rosa-forte));
+  transform: translate(-2px, -2px);
+  outline: none;
+}
+.fv-option:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--fv-dot, var(--fv-rosa-forte));
+}
+.fv[data-chaos="on"] .fv-option:hover,
+.fv[data-chaos="on"] .fv-option:focus-visible {
+  color: #22137a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv-option {
     transition: none;
   }
 }

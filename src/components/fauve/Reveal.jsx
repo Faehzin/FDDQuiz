@@ -20,16 +20,6 @@ export function Item({ as = 'div', className = '', children, style }) {
   );
 }
 
-/** Rótulo pequeno acima dos títulos de seção. */
-export function Kicker({ children, color = 'var(--fv-rosa-forte)' }) {
-  return (
-    <Item as="p" className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em]" style={{ color }}>
-      <span className="h-px w-10" style={{ background: color }} />
-      {children}
-    </Item>
-  );
-}
-
 /** Cartão com borda fina e sombra colorida; `tilt` inclina um pouco, como papel colado. */
 export function Card({ className = '', style, tilt = 0, children }) {
   return (

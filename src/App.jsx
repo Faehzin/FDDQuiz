@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ResultsProvider } from './context/ResultsContext';
 import Layout from './components/Layout';
+import FauveQuizLayout from './components/fauve/FauveQuizLayout';
 import Landing from './pages/Landing';
 import Home from './pages/Home';
 import QuizGods from './pages/QuizGods';
@@ -26,17 +27,17 @@ function App() {
         <Route
           path="/quiz/deuses"
           element={
-            <Layout>
+            <FauveQuizLayout titulo="Seu parente divino">
               <QuizGods />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route
           path="/quiz/organizacoes"
           element={
-            <Layout>
+            <FauveQuizLayout titulo="Sua organização">
               <QuizOrgs />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route

@@ -115,8 +115,9 @@ export function Sparkles({ stars }) {
 }
 
 /** Explosão de luz: raios finos coloridos saindo de um centro. */
-export function SunBurst({ className = '', rays = 36 }) {
-  const colors = ['var(--fv-limao)', 'var(--fv-rosa)', 'var(--fv-ciano)', 'var(--fv-ouro)'];
+const SUN_RAYS = ['var(--fv-limao)', 'var(--fv-rosa)', 'var(--fv-ciano)', 'var(--fv-ouro)'];
+
+export function SunBurst({ className = '', rays = 36, colors = SUN_RAYS }) {
   return (
     <svg aria-hidden="true" viewBox="-200 -200 400 400" className={className}>
       {Array.from({ length: rays }, (_, i) => {

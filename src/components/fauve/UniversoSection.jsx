@@ -1,11 +1,13 @@
-import { Reveal, Item, Kicker, Card } from './Reveal';
-import { BrushStroke, PaintBlob, Star } from './Paint';
+import { godImageMap } from '../../lib/assetImages';
+import { Reveal, Item } from './Reveal';
+import { BrushStroke, PaintBlob } from './Paint';
 
 const PILLARS = [
   {
     titulo: 'Os deuses estão aqui',
     texto:
       'Alguns governam o Monte Olimpo e cuidam da vida humana e da natureza do jeito caprichoso deles. Outros julgam as almas no pós-vida. E há os Deuses Menores, bem mais gentis e justos. Talvez por isso sejam chamados de menores.',
+    deus: 'zeus',
     c: 'var(--fv-ciano)',
     s: 'var(--fv-rosa)',
   },
@@ -13,6 +15,7 @@ const PILLARS = [
     titulo: 'Meio humanos, meio divinos',
     texto:
       'Os semideuses nascem de deuses com mortais. Num mundo onde todo mundo sabe que os deuses existem, carregar esse sangue é mais fardo do que bênção.',
+    deus: 'hermes',
     c: 'var(--fv-rosa-forte)',
     s: 'var(--fv-limao)',
   },
@@ -20,6 +23,7 @@ const PILLARS = [
     titulo: 'Uma era de ouro',
     texto:
       'Graças a uns certos semideuses, o Olimpo ganhou regras novas. Agora todo deus precisa reconhecer os próprios filhos e marcá-los com o seu símbolo.',
+    deus: 'apolo',
     c: 'var(--fv-violeta)',
     s: 'var(--fv-ciano)',
   },
@@ -32,8 +36,7 @@ export default function UniversoSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <Kicker>O universo</Kicker>
-            <Item as="h2" className="fv-display fv-title-shadow-soft mt-5 text-[clamp(2.4rem,6vw,4.4rem)]">
+            <Item as="h2" className="fv-display fv-title-shadow-soft text-[clamp(2.4rem,6vw,4.4rem)]">
               Um mundo onde o mito <span className="fv-underline">nunca ficou</span> no passado
             </Item>
           </div>
@@ -44,18 +47,25 @@ export default function UniversoSection() {
           </Item>
         </Reveal>
 
-        <Reveal className="mt-14 grid gap-7 md:grid-cols-3" amount={0.15}>
+        <Reveal className="mt-20 space-y-14 sm:space-y-16" amount={0.15}>
           {PILLARS.map((p, i) => (
-            <Card
+            <Item
               key={p.titulo}
-              className="bg-white/70 p-7 backdrop-blur-sm"
-              style={{ '--fv-c': p.c, '--fv-s': p.s }}
-              tilt={[-1, 0.8, -0.5][i]}
+              className={`grid items-center gap-6 sm:grid-cols-[9rem_1fr] sm:gap-10 ${['', 'lg:ml-[14%]', 'lg:ml-[28%]'][i]} lg:max-w-3xl`}
             >
-              <Star size={26} color={p.c} />
-              <h3 className="fv-display mt-4 text-2xl">{p.titulo}</h3>
-              <p className="mt-3 leading-relaxed text-[var(--fv-ultramar)]/80">{p.texto}</p>
-            </Card>
+              <div className="relative mx-auto h-32 w-32 sm:mx-0 sm:h-36 sm:w-36">
+                <PaintBlob color={p.s} variant={i % 2} className="absolute inset-[-14%] h-[128%] w-[128%]" opacity={0.55} />
+                <span
+                  aria-hidden="true"
+                  className="fv-mask relative h-full w-full"
+                  style={{ '--fv-img': `url(${godImageMap[p.deus]})`, '--fv-fill': p.c }}
+                />
+              </div>
+              <div>
+                <h3 className="fv-display text-[clamp(1.8rem,3.6vw,2.4rem)]">{p.titulo}</h3>
+                <p className="mt-3 max-w-xl text-lg leading-relaxed text-[var(--fv-ultramar)]/80">{p.texto}</p>
+              </div>
+            </Item>
           ))}
         </Reveal>
 
@@ -64,8 +74,8 @@ export default function UniversoSection() {
           <Item as="blockquote" className="fv-display relative text-[clamp(1.5rem,3.6vw,2.3rem)] leading-snug">
             “Eu acredito em tudo até que seja refutado. Eu acredito em fadas, em mitos, em dragões.”
           </Item>
-          <Item as="p" className="relative mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--fv-violeta)]">
-            John Lennon, na abertura do livro
+          <Item as="p" className="fv-hand relative mt-4 text-2xl text-[var(--fv-violeta)]">
+            — John Lennon
           </Item>
         </Reveal>
       </div>

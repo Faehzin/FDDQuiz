@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import QuestionCard from './QuestionCard';
-import ProgressBar from './ProgressBar';
+import { FauveQuestion, FauveProgress } from './fauve/FauveQuestion';
 import { TRAITS } from '../data/traits';
 import { scoreUser, rankResults, weightedPick, TRAIT_CALIBRATION_GODS } from '../lib/quizEngine';
 import { saveQuizResult } from '../lib/supabaseClient';
@@ -37,13 +36,12 @@ export default function QuizFlow({ tipoQuiz, questions, entities, resultSetter }
   }
 
   return (
-    <div className="flex flex-1 flex-col justify-center py-6">
-      <ProgressBar current={step + 1} total={questions.length} />
+    <div className="flex flex-1 flex-col pb-6">
+      <FauveProgress current={step + 1} total={questions.length} />
       <AnimatePresence mode="wait">
-        <QuestionCard
+        <FauveQuestion
           key={question.id}
           questionNumber={step + 1}
-          totalQuestions={questions.length}
           titulo={question.texto}
           opcoes={question.opcoes}
           onSelect={handleSelect}

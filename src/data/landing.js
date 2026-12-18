@@ -2,8 +2,9 @@
 
 export const CAMPAIGN_PLAYLIST = 'https://www.youtube.com/playlist?list=PLTtWqrfPa3uY';
 
-// Previsão de lançamento do livro, mostrada no topo e no fim da página.
-export const BOOK_RELEASE = 'O livro chega em 2027';
+// Previsão de lançamento do livro, mostrada no topo e no fim da página,
+// seguida da logo da Gynga Editora (ver BookRelease.jsx).
+export const BOOK_RELEASE = 'O livro chega em 2027 pela';
 
 // Total aproximado de resultados já salvos nos dois quizzes (18/12/2026:
 // 20.073 de deuses + 9.185 de organizações). Atualize à mão de vez em quando.

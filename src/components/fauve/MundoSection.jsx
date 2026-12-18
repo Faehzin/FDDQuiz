@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { orgImageMap } from '../../lib/assetImages';
 import { LANDING_ORGS } from '../../data/landing';
-import { Reveal, Item, Kicker, Card } from './Reveal';
+import { Reveal, Item, Card } from './Reveal';
 import { BrushStroke, PaintBlob, Sparkles, Star } from './Paint';
 
 const MUNDO_STARS = [
@@ -19,8 +19,7 @@ export default function MundoSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
-            <Kicker color="var(--fv-limao)">O mundo</Kicker>
-            <Item as="h2" className="fv-display fv-title-shadow mt-5 text-[clamp(2.6rem,6.5vw,4.8rem)]">
+            <Item as="h2" className="fv-display fv-title-shadow text-[clamp(2.6rem,6.5vw,4.8rem)]">
               Brasil, a Nação-Casa
             </Item>
             <Item as="p" className="mt-6 text-lg leading-relaxed text-[var(--fv-rosa-claro)]/95">
@@ -46,8 +45,8 @@ export default function MundoSection() {
               <path d="M62 10 A 42 42 0 1 0 62 90 A 34 34 0 1 1 62 10 Z" fill="none" stroke="var(--fv-limao)" strokeWidth="1.6" />
             </svg>
             <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-[0.28em] text-[var(--fv-ciano)]">Cidade de Lua Nova</p>
-              <h3 className="fv-display mt-4 text-[clamp(2rem,4.5vw,3rem)]">Feita por e para semideuses</h3>
+              <p className="fv-hand text-2xl text-[var(--fv-ciano)]">Cidade de Lua Nova</p>
+              <h3 className="fv-display mt-2 text-[clamp(2rem,4.5vw,3rem)]">Feita por e para semideuses</h3>
               <p className="mt-5 leading-relaxed text-[var(--fv-rosa-claro)]/90">
                 Uma cidade-estado escondida no interior do Brasil. Lá, todos aprendem a lutar, cozinhar, coletar recursos e sobreviver
                 por conta própria. Um campo eletromagnético a esconde das tecnologias humanas, e Nyx, a deusa da noite, cuida dela de
@@ -99,7 +98,7 @@ export default function MundoSection() {
                   )}
                 </div>
                 <h4 className="fv-display mt-5 text-2xl">{org.nome}</h4>
-                <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[var(--fv-rosa-forte)]">{org.foco}</p>
+                <p className="mt-1 text-sm font-semibold text-[var(--fv-rosa-forte)]">{org.foco}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--fv-ultramar)]/80">{org.texto}</p>
               </Card>
             ))}

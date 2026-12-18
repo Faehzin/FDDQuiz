@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaTiktok, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import { SOCIAL_LINKS } from '../../data/socialLinks';
-import { BOOK_RELEASE, CAMPAIGN_PLAYLIST } from '../../data/landing';
+import { CAMPAIGN_PLAYLIST } from '../../data/landing';
+import BookRelease from './BookRelease';
 import { Reveal, Item } from './Reveal';
 import { BrushStroke, Sparkles } from './Paint';
 
@@ -24,8 +25,8 @@ export default function FauveFooter() {
       <Sparkles stars={FOOT_STARS} />
       <div className="relative z-10 mx-auto max-w-6xl px-5 text-center sm:px-8">
         <Reveal>
-          <Item as="p" className="fv-hand -rotate-2 text-3xl text-[var(--fv-limao)]">
-            {BOOK_RELEASE}
+          <Item className="flex justify-center">
+            <BookRelease className="justify-center text-lg font-medium text-[var(--fv-limao)]" />
           </Item>
           <div className="relative mx-auto mt-4 max-w-3xl">
             <BrushStroke className="pointer-events-none absolute -left-8 top-6 h-24 w-[110%] opacity-70" color="var(--fv-rosa-forte)" width={50} />
@@ -40,9 +41,9 @@ export default function FauveFooter() {
             <a href={SOCIAL_LINKS.fastplay} target="_blank" rel="noopener noreferrer" className="fv-btn fv-btn-ouro">
               Adquirir o fastplay
             </a>
-            <Link to="/quizes" className="fv-btn fv-btn-linha text-[var(--fv-rosa-claro)]">
+            <a href="#quiz" className="fv-btn fv-btn-linha text-[var(--fv-rosa-claro)]">
               Fazer o quiz
-            </Link>
+            </a>
           </Item>
         </Reveal>
 
@@ -69,7 +70,7 @@ export default function FauveFooter() {
         </nav>
 
         <p className="mt-10 text-xs text-[var(--fv-rosa-claro)]/60">
-          Filhos do Destino · RPG de mesa de mitologia grega.
+          Feito por Faezinyae, todos os direitos reservados.
         </p>
       </div>
     </footer>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { GODS } from '../../data/gods';
 import { godImageMap } from '../../lib/assetImages';
 import { QUIZ_RESULTS_LABEL } from '../../data/landing';
-import { Reveal, Item, Kicker, Card } from './Reveal';
+import { Reveal, Item, Card } from './Reveal';
 import { PaintBlob, Star, SunBurst } from './Paint';
 
 const QUIZZES = [
@@ -36,7 +36,7 @@ function GodsMarquee() {
           <div
             key={`${g.id}-${i}`}
             aria-hidden={i >= gods.length}
-            className="flex shrink-0 items-center gap-3 rounded-full border border-[var(--fv-ultramar)]/25 bg-white/70 py-2 pl-2 pr-5"
+            className="fv-paper flex shrink-0 items-center gap-3 rounded-full border border-[var(--fv-ultramar)]/25 bg-white/70 py-2 pl-2 pr-5"
           >
             <span className="grid h-11 w-11 place-items-center rounded-full bg-[var(--fv-rosa-claro)]">
               <span
@@ -46,7 +46,7 @@ function GodsMarquee() {
             </span>
             <span>
               <span className="fv-display block text-lg leading-none">{g.nome}</span>
-              <span className="mt-1 block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-[var(--fv-ultramar)]/60">
+              <span className="mt-1 block text-xs text-[var(--fv-ultramar)]/65">
                 {g.dominio}
               </span>
             </span>
@@ -65,10 +65,7 @@ export default function QuizSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <div className="flex justify-center">
-            <Kicker>O quiz</Kicker>
-          </div>
-          <Item as="h2" className="fv-display fv-title-shadow-soft mt-5 text-[clamp(2.5rem,6.5vw,4.6rem)]">
+          <Item as="h2" className="fv-display fv-title-shadow-soft text-[clamp(2.5rem,6.5vw,4.6rem)]">
             De quem é o sangue que corre em você?
           </Item>
           <Item as="p" className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[var(--fv-ultramar)]/85">
@@ -81,22 +78,13 @@ export default function QuizSection() {
 
         <Reveal className="mx-auto mt-14 grid max-w-4xl gap-8 md:grid-cols-2" amount={0.15}>
           {QUIZZES.map((q, i) => (
-            <Card key={q.to} className="overflow-hidden bg-white p-0" style={{ '--fv-c': q.sombra, '--fv-s': q.sombra }} tilt={i ? 1 : -1}>
+            <Card key={q.to} className="fv-paper overflow-hidden bg-white p-0" style={{ '--fv-c': q.sombra, '--fv-s': q.sombra }} tilt={i ? 1 : -1}>
               <Link to={q.to} className="group flex h-full flex-col p-8">
-                <span
-                  className="self-start rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[var(--fv-ultramar)]"
-                  style={{ background: q.cor }}
-                >
-                  {q.rotulo}
-                </span>
+                <span aria-hidden="true" className="block h-3 w-16 rounded-full" style={{ background: q.cor }} />
                 <h3 className="fv-display mt-5 text-3xl sm:text-4xl">{q.titulo}</h3>
+                <p className="mt-1 text-sm font-semibold text-[var(--fv-rosa-forte)]">{q.rotulo}</p>
                 <p className="mt-3 flex-1 leading-relaxed text-[var(--fv-ultramar)]/80">{q.texto}</p>
-                <span className="mt-7 inline-flex items-center gap-2 font-bold text-[var(--fv-rosa-forte)]">
-                  Começar
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </span>
+                <span className="fv-btn fv-btn-ultramar mt-7 self-start !px-6 !py-3 text-sm">Começar o quiz</span>
               </Link>
             </Card>
           ))}
@@ -106,7 +94,7 @@ export default function QuizSection() {
           <Item as="p">
             <Link
               to="/profecias"
-              className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-[var(--fv-violeta)] underline decoration-[var(--fv-ciano)] decoration-2 underline-offset-[6px]"
+              className="inline-flex items-center gap-2 font-semibold text-[var(--fv-violeta)] underline decoration-[var(--fv-ciano)] decoration-2 underline-offset-[6px]"
             >
               <Star size={14} color="var(--fv-ciano)" /> Conferir a sua profecia
             </Link>
