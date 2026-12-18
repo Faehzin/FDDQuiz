@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import QuizGods from './pages/QuizGods';
 import QuizOrgs from './pages/QuizOrgs';
 import Result from './pages/Result';
+import SharedResult from './pages/SharedResult';
 import MapaMundi from './pages/MapaMundi';
 import Profecias from './pages/Profecias';
 
@@ -43,6 +44,14 @@ function App() {
           element={
             <Layout>
               <Result />
+            </Layout>
+          }
+        />
+        <Route
+          path="/resultado/:kind/:slug"
+          element={
+            <Layout>
+              <SharedResult />
             </Layout>
           }
         />

@@ -21,7 +21,16 @@ export const supabase = initSupabase();
  * @param {string} resultadoId
  * @param {Record<string, number>} vetorUsuario
  */
-export async function saveQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
+// Guarda a gravação mais recente para que a contagem de jogadores
+// (fetchResultShare) espere o resultado do próprio usuário entrar antes de contar.
+let pendingSave = Promise.resolve();
+
+export function saveQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
+  pendingSave = insertQuizResult(tipoQuiz, resultadoId, vetorUsuario).catch(() => {});
+  return pendingSave;
+}
+
+async function insertQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
   if (!supabase) {
     console.warn('[supabase] Client não inicializado — verifique VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY em .env.local');
     return;
@@ -35,6 +44,47 @@ export async function saveQuizResult(tipoQuiz, resultadoId, vetorUsuario) {
 
   if (error) {
     console.warn('[supabase] Falha ao salvar resultado (a tabela quiz_results existe no seu projeto?):', error.message);
+  }
+}
+
+/**
+ * Quantos jogadores tiveram o mesmo resultado, em porcentagem do total do quiz.
+ * Usa só contagens (`head: true`), sem baixar linhas. Precisa de leitura
+ * pública em `quiz_results`; se o banco estiver fora do ar, sem permissão ou
+ * vazio, devolve `null` e a interface simplesmente não mostra a linha.
+ *
+ * @param {'deuses' | 'organizacoes'} tipoQuiz
+ * @param {string} resultadoId
+ * @returns {Promise<{ percent: number, total: number } | null>}
+ */
+export async function fetchResultShare(tipoQuiz, resultadoId) {
+  if (!supabase) return null;
+
+  try {
+    await pendingSave;
+
+    const [totalRes, sameRes] = await Promise.all([
+      supabase.from('quiz_results').select('*', { count: 'exact', head: true }).eq('tipo_quiz', tipoQuiz),
+      supabase
+        .from('quiz_results')
+        .select('*', { count: 'exact', head: true })
+        .eq('tipo_quiz', tipoQuiz)
+        .eq('resultado_id', resultadoId),
+    ]);
+
+    if (totalRes.error || sameRes.error) {
+      console.warn('[supabase] Não foi possível contar os resultados:', (totalRes.error || sameRes.error).message);
+      return null;
+    }
+
+    const total = totalRes.count ?? 0;
+    const same = sameRes.count ?? 0;
+    if (total === 0) return null;
+
+    return { percent: (same / total) * 100, total };
+  } catch (error) {
+    console.warn('[supabase] Falha ao contar os resultados:', error?.message);
+    return null;
   }
 }
 

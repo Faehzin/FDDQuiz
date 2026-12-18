@@ -19,7 +19,8 @@ const PLATFORMS = [
  * compartilhar arquivos (a maioria dos desktops), caímos para abrir o
  * link de compose da rede (texto) e baixar a imagem para anexo manual.
  */
-export default function ShareButtons({ generateFile, download }) {
+export default function ShareButtons({ generateFile, download, shareUrl }) {
+  const shareText = shareUrl ? `${SHARE_TEXT} ${shareUrl}` : SHARE_TEXT;
   const [busyKey, setBusyKey] = useState(null);
   const [hint, setHint] = useState('');
 
@@ -35,7 +36,7 @@ export default function ShareButtons({ generateFile, download }) {
 
       if (canShareFile) {
         try {
-          await navigator.share({ files: [file], text: SHARE_TEXT, title: 'Filhos do Destino' });
+          await navigator.share({ files: [file], text: shareText, title: 'Filhos do Destino' });
         } catch (err) {
           if (err?.name !== 'AbortError') {
             console.error('Falha ao compartilhar:', err);
@@ -46,13 +47,13 @@ export default function ShareButtons({ generateFile, download }) {
 
       if (key === 'twitter') {
         window.open(
-          `https://twitter.com/intent/tweet?text=${encodeURIComponent(SHARE_TEXT)}`,
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`,
           '_blank',
           'noopener,noreferrer',
         );
       } else if (key === 'whatsapp') {
         window.open(
-          `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`,
+          `https://wa.me/?text=${encodeURIComponent(shareText)}`,
           '_blank',
           'noopener,noreferrer',
         );

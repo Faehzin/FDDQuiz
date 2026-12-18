@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { useResults } from '../context/ResultsContext';
 import ResultDetail from '../components/ResultDetail';
 import ShareSection from '../components/ShareSection';
+import ResultStat from '../components/ResultStat';
+import ResultLinkShare from '../components/ResultLinkShare';
 import LaurelDivider from '../components/LaurelDivider';
 import { godImageMap, orgImageMap } from '../lib/assetImages';
 import { staggerContainer, fadeUp } from '../lib/motionVariants';
@@ -66,7 +68,10 @@ export default function Result() {
             imageSrc={godImageMap[godResult.entity.id]}
             retryTo="/quiz/deuses"
             retryLabel="Refazer este quiz"
-          />
+          >
+            <ResultStat tipoQuiz="deuses" entity={godResult.entity} />
+            <ResultLinkShare kind="deus" entity={godResult.entity} />
+          </ResultDetail>
         </motion.div>
       )}
 
@@ -79,7 +84,10 @@ export default function Result() {
             imageSrc={orgImageMap[orgResult.entity.id]}
             retryTo="/quiz/organizacoes"
             retryLabel="Refazer este quiz"
-          />
+          >
+            <ResultStat tipoQuiz="organizacoes" entity={orgResult.entity} />
+            <ResultLinkShare kind="organizacao" entity={orgResult.entity} />
+          </ResultDetail>
         </motion.div>
       )}
 

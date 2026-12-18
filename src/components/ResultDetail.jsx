@@ -4,7 +4,7 @@ import LaurelDivider from './LaurelDivider';
 import EntityImage from './EntityImage';
 
 /** Bloco de detalhe para um único resultado (deus ou organização). */
-export default function ResultDetail({ kicker, entity, subtitulo, imageSrc, retryTo, retryLabel }) {
+export default function ResultDetail({ kicker, entity, subtitulo, imageSrc, retryTo, retryLabel, children }) {
   return (
     <div className="relative w-full overflow-hidden rounded-3xl bg-fdd-cream p-6 text-fdd-ink shadow-2xl shadow-black/50 sm:p-10">
       <GreekFrame thickness={12} tile={24} className="text-fdd-gold" />
@@ -27,6 +27,8 @@ export default function ResultDetail({ kicker, entity, subtitulo, imageSrc, retr
         <p className="mt-5 max-w-xl text-sm leading-relaxed text-fdd-ink/80 sm:text-base">
           {entity.descricao}
         </p>
+
+        {children}
 
         {retryTo && (
           <Link

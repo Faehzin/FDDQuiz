@@ -1,6 +1,7 @@
 import { useCardImage } from '../hooks/useCardImage';
 import ShareCard from './ShareCard';
 import ShareButtons from './ShareButtons';
+import { resultUrl } from '../lib/resultLinks';
 
 /** Combina o card compartilhável, o download e os botões de rede social. */
 export default function ShareSection({ god, org }) {
@@ -19,7 +20,7 @@ export default function ShareSection({ god, org }) {
         {generating ? 'Gerando...' : 'Baixar card'}
       </button>
 
-      <ShareButtons generateFile={generateFile} download={download} />
+      <ShareButtons generateFile={generateFile} download={download} shareUrl={resultUrl('deus', god.id)} />
 
       {error && (
         <p className="text-xs text-fdd-cream-dark">
