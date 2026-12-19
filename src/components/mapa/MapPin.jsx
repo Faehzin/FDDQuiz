@@ -6,7 +6,7 @@
  */
 export default function MapPin({ numero, location, ativo, zoom, onEscolher }) {
   return (
-    <div className="absolute z-10" style={{ left: `${location.x}%`, top: `${location.y}%` }}>
+    <div className={`mapa-pin-lugar ${ativo ? 'is-ativo' : ''}`} style={{ left: `${location.x}%`, top: `${location.y}%`, '--i': numero }}>
       <div className="mapa-pin-wrap" style={{ transform: `translate(-50%, -100%) scale(${1 / zoom})` }}>
         <button
           type="button"
@@ -20,7 +20,8 @@ export default function MapPin({ numero, location, ativo, zoom, onEscolher }) {
           <span aria-hidden="true">{numero}</span>
         </button>
         <span className={`mapa-pin-nome ${ativo ? 'is-visivel' : ''}`} aria-hidden="true">
-          {location.nome}
+          <span className="block">{location.nome}</span>
+          {!ativo && <span className="mapa-pin-resumo">{location.resumo}</span>}
         </span>
       </div>
     </div>

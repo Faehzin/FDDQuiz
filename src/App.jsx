@@ -58,7 +58,7 @@ function App() {
         <Route
           path="/mapa"
           element={
-            <FauveQuizLayout sair="Voltar ao início" largura="max-w-6xl">
+            <FauveQuizLayout sair="Voltar ao início" largura="max-w-7xl">
               <MapaMundi />
             </FauveQuizLayout>
           }

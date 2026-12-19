@@ -20,7 +20,7 @@ function fitRect(box, ratio) {
  * pinça com dois dedos, Ctrl + rolagem, teclado e "voar até" um ponto.
  * O palco fica centrado no visor; `pos` é o deslocamento do centro dele.
  */
-export function useMapCamera(ratio) {
+export function useMapCamera(ratio, inset = 0) {
   const viewportRef = useRef(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
   const [cam, setCam] = useState({ zoom: 1, x: 0, y: 0 });
@@ -33,16 +33,18 @@ export function useMapCamera(ratio) {
   const gesture = useRef(null);
   const moved = useRef(false);
 
-  const base = fitRect(box, ratio);
+  // Área livre do visor: tira a faixa da direita coberta pelo guia (`inset`).
+  const area = { width: Math.max(0, box.width - inset), height: box.height };
+  const base = fitRect(area, ratio);
 
   const clampCam = useCallback(
     (c) => {
       const zoom = clamp(c.zoom, MIN_ZOOM, MAX_ZOOM);
-      const maxX = Math.max(0, (base.width * zoom - box.width) / 2);
-      const maxY = Math.max(0, (base.height * zoom - box.height) / 2);
+      const maxX = Math.max(0, (base.width * zoom - area.width) / 2);
+      const maxY = Math.max(0, (base.height * zoom - area.height) / 2);
       return { zoom, x: clamp(c.x, -maxX, maxX), y: clamp(c.y, -maxY, maxY) };
     },
-    [base.width, base.height, box.width, box.height],
+    [base.width, base.height, area.width, area.height],
   );
 
   useEffect(() => {
@@ -58,16 +60,16 @@ export function useMapCamera(ratio) {
 
   /** Zoom em volta de um ponto do visor (px a partir do canto superior esquerdo). */
   const zoomAt = useCallback(
-    (factor, px = box.width / 2, py = box.height / 2) => {
+    (factor, px = area.width / 2, py = area.height / 2) => {
       setCam((c) => {
         const zoom = clamp(c.zoom * factor, MIN_ZOOM, MAX_ZOOM);
         const k = zoom / c.zoom;
-        const cx = px - box.width / 2;
-        const cy = py - box.height / 2;
+        const cx = px - area.width / 2;
+        const cy = py - area.height / 2;
         return clampCam({ zoom, x: cx - (cx - c.x) * k, y: cy - (cy - c.y) * k });
       });
     },
-    [box.width, box.height, clampCam],
+    [area.width, area.height, clampCam],
   );
 
   const zoomIn = useCallback(() => zoomAt(STEP), [zoomAt]);
@@ -180,8 +182,20 @@ export function useMapCamera(ratio) {
     [clampCam, zoomIn, zoomOut, reset],
   );
 
+  /** Toque duplo ou clique duplo: aproxima no ponto tocado (ou volta ao mapa inteiro no zoom máximo). */
+  const onDoubleClick = useCallback(
+    (e) => {
+      if (e.target.closest?.('[data-pin]')) return;
+      const p = localPoint(e);
+      if (camRef.current.zoom >= MAX_ZOOM - 0.01) setCam({ zoom: 1, x: 0, y: 0 });
+      else zoomAt(1.8, p.x, p.y);
+    },
+    [zoomAt],
+  );
+
   return {
     viewportRef,
+    centerX: area.width / 2,
     base,
     // Ao redimensionar, a câmera mostrada fica sempre dentro dos limites novos.
     cam: clampCam(cam),
@@ -198,6 +212,7 @@ export function useMapCamera(ratio) {
       onPointerUp: endPointer,
       onPointerCancel: endPointer,
       onKeyDown,
+      onDoubleClick,
     },
   };
 }

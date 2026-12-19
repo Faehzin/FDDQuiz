@@ -23,7 +23,7 @@ export default function FauveQuizLayout({ titulo, children, sair = 'Sair do quiz
         <PaintBlob color="var(--fv-violeta)" className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-[30rem]" opacity={0.6} />
         <PaintBlob color="var(--fv-rosa-forte)" variant={1} className="pointer-events-none absolute -right-24 bottom-10 h-72 w-80" opacity={0.3} />
 
-        <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-5 text-[var(--fv-rosa-claro)] sm:px-8">
+        <header className={`relative z-10 mx-auto flex w-full ${largura === 'max-w-7xl' ? 'max-w-7xl' : 'max-w-5xl'} items-center justify-between gap-4 px-5 py-5 text-[var(--fv-rosa-claro)] sm:px-8`}>
           <Link to="/" className="fv-display text-xl tracking-wide sm:text-2xl" aria-label="Filhos do Destino, voltar ao início">
             Filhos <span className="text-[var(--fv-limao)]">do</span> Destino
           </Link>
