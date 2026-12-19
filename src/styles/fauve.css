@@ -465,6 +465,11 @@
   object-fit: contain;
   pointer-events: none;
   filter: saturate(1.12) contrast(1.04);
+  /* o céu da arte some aos poucos na noite do visor, sem borda reta */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
 }
 /* Céu nublado da arte vira noite ultramar nas bordas do visor */
 .mapa-vinheta {

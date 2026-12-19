@@ -8,7 +8,7 @@ import { useMapCamera, MAX_ZOOM, MIN_ZOOM } from '../components/mapa/useMapCamer
 import MapPin from '../components/mapa/MapPin';
 import PlaceGuide from '../components/mapa/PlaceGuide';
 import Compass from '../components/mapa/Compass';
-import { BrushStroke, PaintBlob } from '../components/fauve/Paint';
+import { PaintBlob } from '../components/fauve/Paint';
 
 // Tamanho da arte do mapa (src/assets/imagens/backgrounds/map.webp).
 const MAP_W = 1105;
@@ -139,6 +139,9 @@ export default function MapaMundi() {
     if (telaLarga) setGuiaAberto(true);
     mostrar(ativo ?? MAP_LOCATIONS[0]);
     setPasseio(true);
+    // Leva a pessoa até o mapa, que pode estar abaixo do botão.
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    frameRef.current?.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
   };
 
   const onPino = useCallback(
@@ -183,15 +186,9 @@ export default function MapaMundi() {
       </header>
 
       <section aria-label="Mapa" className="relative -mx-5 mt-12 sm:mx-0">
-        <BrushStroke
-          className="pointer-events-none absolute -bottom-8 -left-12 hidden h-24 w-[45%] opacity-70 sm:block"
-          color="var(--fv-violeta)"
-          width={64}
-          d="M10 70 C 120 30, 260 100, 390 50"
-        />
         <Compass className="pointer-events-none absolute -left-6 -top-10 z-30 hidden h-24 w-24 overflow-visible sm:block" />
 
-        <div ref={frameRef} className={`mapa-frame ${tela.ativo ? 'is-cheia' : ''}`}>
+        <div ref={frameRef} className={`mapa-frame scroll-mt-4 ${tela.ativo ? 'is-cheia' : ''}`}>
           <div
             ref={viewportRef}
             className={`mapa-visor ${dragging ? 'is-arrastando' : ''} ${cam.zoom > MIN_ZOOM ? 'is-zoom' : ''}`}
