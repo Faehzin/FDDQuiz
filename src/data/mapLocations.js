@@ -16,7 +16,7 @@ export const MAP_LOCATIONS = [
     id: 'centro',
     nome: 'Centro',
     x: 48,
-    y: 44.5,
+    y: 40,
     resumo: 'O coração da cidade, onde o prédio Perseus, todo de vidro, reflete a luz de cada bairro.',
     conteudo:
       'O ponto principal de Lua Nova. O centro possui três grandes referências: o restaurante comunitário, onde todo semideus tem acesso à comida e bebida gratuitamente, a grande fogueira, uma bênção de Héstia que proíbe semideuses de morrerem dentro do território, e o grande prédio Perseus, um edifício de pele de vidro, recheado de salas de reunião, escritórios, itens-legado e segredos. É no Perseus que se reúnem as Casas Divinas e os quatro grupos que cuidam da cidade: Alpha, Beta, Gama e Delta.',
@@ -26,7 +26,7 @@ export const MAP_LOCATIONS = [
     id: 'escola',
     nome: 'Escola e Faculdade',
     x: 48,
-    y: 21,
+    y: 18.5,
     resumo: 'Não existe poder sem responsabilidade, e não existe responsabilidade sem conhecimento.',
     conteudo:
       'Cuidada pelo grupo Beta e administrada majoritariamente por filhos de Atena, Hécate e Nyx, a instituição ORFEU é responsável por educar e preparar todo semideus para a vida adulta. Muitos reclamam das disciplinas mortais, como matemática ou geografia, ainda estarem na grade horária, mesmo tendo de enfrentar tempos difíceis. Contudo, os professores são sempre rígidos e repetitivos em suas respostas: "o mundo, com ou sem os mitos, ainda é mundo. Todos vocês terão contas a pagar...". E sim, eles possuem um jato embaixo da quadra de basquete.',
@@ -85,8 +85,8 @@ export const MAP_LOCATIONS = [
   {
     id: 'colinas',
     nome: 'Colinas',
-    x: 13.8,
-    y: 50,
+    x: 20.5,
+    y: 69,
     resumo: 'Região residencial mais afastada. Bairro dos filhos de Zeus, Nike e Éolo.',
     conteudo:
       'As Colinas concentram moradias de semideuses que preferem a altitude. O ar rarefeito é o ideal para os pulmões de Zeônidas e Éolídeos, adequando seus poderes para o mais próximo possível ao divino. Nikédeos costumam viver ali apenas pelo puro desafio.',

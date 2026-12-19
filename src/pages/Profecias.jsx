@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaCopy, FaShareNodes } from 'react-icons/fa6';
 import { GODS } from '../data/gods';
@@ -51,6 +51,18 @@ function describedBy(id, temDica, temErro) {
 
 function CartaoProfecia({ nome, texto, username }) {
   const [aviso, setAviso] = useState('');
+  const ref = useRef(null);
+
+  // Quando a profecia aparece, rola até ela se tiver ficado abaixo da tela.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.6) {
+      const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+    }
+  }, [texto]);
   const podeCompartilhar = typeof navigator !== 'undefined' && !!navigator.share;
 
   async function copiar() {
@@ -72,10 +84,11 @@ function CartaoProfecia({ nome, texto, username }) {
 
   return (
     <motion.figure
+      ref={ref}
       variants={fadeUp}
       initial="hidden"
       animate="show"
-      className="fv-card is-quieto prof-cartao relative overflow-hidden bg-[var(--fv-ultramar)] px-6 py-10 text-[var(--fv-rosa-claro)] sm:px-12 sm:py-14"
+      className="fv-card is-quieto prof-cartao relative scroll-mt-8 overflow-hidden bg-[var(--fv-ultramar)] px-6 py-10 text-[var(--fv-rosa-claro)] sm:px-12 sm:py-14"
       style={{ '--fv-c': 'var(--fv-limao)', '--fv-s': 'var(--fv-rosa-forte)' }}
     >
       <PaintBlob color="var(--fv-violeta)" className="pointer-events-none absolute -right-24 -top-24 h-72 w-80" opacity={0.6} />
@@ -83,7 +96,7 @@ function CartaoProfecia({ nome, texto, username }) {
       <div className="relative">
         <p className="fv-hand text-3xl text-[var(--fv-limao)]">A profecia de {nome}</p>
         <Fio className="mt-2 h-8 w-48" />
-        <blockquote className="fv-display mt-6 max-w-3xl whitespace-pre-line text-[clamp(1.45rem,3.2vw,2.1rem)] leading-snug">
+        <blockquote className="fv-display prof-texto mt-6 max-w-3xl text-[clamp(1.45rem,3.2vw,2.1rem)]">
           “{texto.replace(/\n\s*/g, ' ').trim()}”
         </blockquote>
         {username && (
@@ -130,9 +143,9 @@ function ReceberProfecia() {
     const u = username.trim();
     const n = nome.trim();
     const novos = {};
+    if (!n) novos.nome = 'Escreva o nome do seu semideus.';
     if (!u) novos.username = 'Escolha um nome de usuário.';
     else if (/\s/.test(u)) novos.username = 'Use um nome sem espaços, como filho-de-atena-23.';
-    if (!n) novos.nome = 'Escreva o nome do seu semideus.';
     if (!deus) novos.deus = 'Escolha o parente divino.';
     if (!org) novos.org = 'Escolha a organização.';
     setErros(novos);

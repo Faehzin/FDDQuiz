@@ -783,3 +783,8 @@
     transition: none;
   }
 }
+
+.fv .prof-texto {
+  line-height: 1.28;
+  letter-spacing: 0;
+}
