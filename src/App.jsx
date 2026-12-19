@@ -1,6 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ResultsProvider } from './context/ResultsContext';
-import Layout from './components/Layout';
 import FauveQuizLayout from './components/fauve/FauveQuizLayout';
 import Landing from './pages/Landing';
 import Home from './pages/Home';
@@ -56,13 +55,20 @@ function App() {
             </FauveQuizLayout>
           }
         />
-        <Route path="/mapa" element={<MapaMundi />} />
+        <Route
+          path="/mapa"
+          element={
+            <FauveQuizLayout sair="Voltar ao início" largura="max-w-6xl">
+              <MapaMundi />
+            </FauveQuizLayout>
+          }
+        />
         <Route
           path="/profecias"
           element={
-            <Layout>
+            <FauveQuizLayout sair="Voltar ao início" largura="max-w-5xl">
               <Profecias />
-            </Layout>
+            </FauveQuizLayout>
           }
         />
         <Route path="*" element={<Navigate to="/" replace />} />
