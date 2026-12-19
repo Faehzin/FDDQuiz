@@ -735,7 +735,7 @@
   transition: box-shadow 0.15s ease;
 }
 .prof-campo::placeholder {
-  color: rgba(34, 19, 122, 0.55);
+  color: rgba(34, 19, 122, 0.68);
 }
 .prof-campo:focus {
   outline: none;
@@ -787,4 +787,15 @@
 .fv .prof-texto {
   line-height: 1.28;
   letter-spacing: 0;
+}
+
+@media (max-width: 639px) {
+  .mapa-ctl {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .mapa-controles {
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
 }

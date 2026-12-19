@@ -111,94 +111,96 @@ export default function MapaMundi() {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <section aria-label="Mapa" className="relative lg:sticky lg:top-6">
-          <BrushStroke
-            className="pointer-events-none absolute -bottom-10 -left-10 h-24 w-[70%] opacity-70"
-            color="var(--fv-violeta)"
-            width={64}
-            d="M10 70 C 120 30, 260 100, 390 50"
-          />
-          <Compass className="pointer-events-none absolute -right-5 -top-10 z-20 hidden h-24 w-24 overflow-visible sm:block" />
+          <div className="relative">
+            <BrushStroke
+              className="pointer-events-none absolute -bottom-8 -left-12 hidden h-24 w-[70%] opacity-70 sm:block"
+              color="var(--fv-violeta)"
+              width={64}
+              d="M10 70 C 120 30, 260 100, 390 50"
+            />
+            <Compass className="pointer-events-none absolute -right-5 -top-10 z-20 hidden h-24 w-24 overflow-visible sm:block" />
 
-          <div ref={frameRef} className={`mapa-frame ${tela.ativo ? 'is-cheia' : ''}`}>
-            <div
-              ref={viewportRef}
-              className={`mapa-visor ${dragging ? 'is-arrastando' : ''} ${cam.zoom > MIN_ZOOM ? 'is-zoom' : ''}`}
-              style={tela.ativo ? undefined : { aspectRatio: `${MAP_W} / ${MAP_H}` }}
-              tabIndex={0}
-              role="group"
-              aria-roledescription="mapa"
-              aria-label="Mapa de Lua Nova"
-              aria-describedby="mapa-ajuda"
-              {...handlers}
-            >
+            <div ref={frameRef} className={`mapa-frame ${tela.ativo ? 'is-cheia' : ''}`}>
               <div
-                className={`mapa-palco ${dragging ? '' : 'is-suave'}`}
-                style={{
-                  width: base.width || '100%',
-                  height: base.height || '100%',
-                  transform: `translate(-50%, -50%) translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`,
-                }}
+                ref={viewportRef}
+                className={`mapa-visor ${dragging ? 'is-arrastando' : ''} ${cam.zoom > MIN_ZOOM ? 'is-zoom' : ''}`}
+                style={tela.ativo ? undefined : { aspectRatio: `${MAP_W} / ${MAP_H}` }}
+                tabIndex={0}
+                role="group"
+                aria-roledescription="mapa"
+                aria-label="Mapa de Lua Nova"
+                aria-describedby="mapa-ajuda"
+                {...handlers}
               >
-                {mapImage && (
-                  <img
-                    src={mapImage}
-                    width={MAP_W}
-                    height={MAP_H}
-                    alt="Arte do mapa de Lua Nova: uma ilha coberta de mata, com bairros, ruas e a estrada da Entrada no sul. Os lugares marcados estão na lista ao lado."
-                    draggable={false}
-                    fetchPriority="high"
-                    className="mapa-arte"
-                  />
-                )}
-                {MAP_LOCATIONS.map((loc, i) => (
-                  <MapPin key={loc.id} numero={i + 1} location={loc} ativo={ativo?.id === loc.id} zoom={cam.zoom} onEscolher={onPino} />
-                ))}
+                <div
+                  className={`mapa-palco ${dragging ? '' : 'is-suave'}`}
+                  style={{
+                    width: base.width || '100%',
+                    height: base.height || '100%',
+                    transform: `translate(-50%, -50%) translate(${cam.x}px, ${cam.y}px) scale(${cam.zoom})`,
+                  }}
+                >
+                  {mapImage && (
+                    <img
+                      src={mapImage}
+                      width={MAP_W}
+                      height={MAP_H}
+                      alt="Arte do mapa de Lua Nova: uma ilha coberta de mata, com bairros, ruas e a estrada da Entrada no sul. Os lugares marcados estão na lista ao lado."
+                      draggable={false}
+                      fetchPriority="high"
+                      className="mapa-arte"
+                    />
+                  )}
+                  {MAP_LOCATIONS.map((loc, i) => (
+                    <MapPin key={loc.id} numero={i + 1} location={loc} ativo={ativo?.id === loc.id} zoom={cam.zoom} onEscolher={onPino} />
+                  ))}
+                </div>
+                <div aria-hidden="true" className="mapa-vinheta" />
               </div>
-              <div aria-hidden="true" className="mapa-vinheta" />
-            </div>
 
-            <div className="mapa-controles" role="toolbar" aria-label="Controles do mapa">
-              <button type="button" className="mapa-ctl" onClick={zoomIn} disabled={cam.zoom >= MAX_ZOOM} aria-label="Aproximar" title="Aproximar">
-                <FaPlus aria-hidden="true" />
-              </button>
-              <button type="button" className="mapa-ctl" onClick={zoomOut} disabled={cam.zoom <= MIN_ZOOM} aria-label="Afastar" title="Afastar">
-                <FaMinus aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="mapa-ctl"
-                onClick={reset}
-                disabled={cam.zoom <= MIN_ZOOM && cam.x === 0 && cam.y === 0}
-                aria-label="Ver o mapa inteiro"
-                title="Ver o mapa inteiro"
-              >
-                <FaRegMap aria-hidden="true" />
-              </button>
-              {tela.suportado && (
+              <div className="mapa-controles" role="toolbar" aria-label="Controles do mapa">
+                <button type="button" className="mapa-ctl" onClick={zoomIn} disabled={cam.zoom >= MAX_ZOOM} aria-label="Aproximar" title="Aproximar">
+                  <FaPlus aria-hidden="true" />
+                </button>
+                <button type="button" className="mapa-ctl" onClick={zoomOut} disabled={cam.zoom <= MIN_ZOOM} aria-label="Afastar" title="Afastar">
+                  <FaMinus aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   className="mapa-ctl"
-                  onClick={tela.alternar}
-                  aria-label={tela.ativo ? 'Sair da tela cheia' : 'Tela cheia'}
-                  title={tela.ativo ? 'Sair da tela cheia' : 'Tela cheia'}
+                  onClick={reset}
+                  disabled={cam.zoom <= MIN_ZOOM && cam.x === 0 && cam.y === 0}
+                  aria-label="Ver o mapa inteiro"
+                  title="Ver o mapa inteiro"
                 >
-                  {tela.ativo ? <FaCompress aria-hidden="true" /> : <FaExpand aria-hidden="true" />}
+                  <FaRegMap aria-hidden="true" />
                 </button>
+                {tela.suportado && (
+                  <button
+                    type="button"
+                    className="mapa-ctl"
+                    onClick={tela.alternar}
+                    aria-label={tela.ativo ? 'Sair da tela cheia' : 'Tela cheia'}
+                    title={tela.ativo ? 'Sair da tela cheia' : 'Tela cheia'}
+                  >
+                    {tela.ativo ? <FaCompress aria-hidden="true" /> : <FaExpand aria-hidden="true" />}
+                  </button>
+                )}
+              </div>
+
+              {tela.ativo && ativo && (
+                <div className="mapa-legenda" aria-live="polite">
+                  <p className="mapa-tag text-sm font-semibold uppercase tracking-[0.14em]">
+                    {numeroAtivo}. {ativo.tag}
+                  </p>
+                  <p className="fv-display mt-1 text-2xl">{ativo.nome}</p>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed">{ativo.resumo}</p>
+                </div>
               )}
             </div>
-
-            {tela.ativo && ativo && (
-              <div className="mapa-legenda" aria-live="polite">
-                <p className="mapa-tag text-sm font-semibold uppercase tracking-[0.14em]">
-                  {numeroAtivo}. {ativo.tag}
-                </p>
-                <p className="fv-display mt-1 text-2xl">{ativo.nome}</p>
-                <p className="mt-2 text-[0.95rem] leading-relaxed">{ativo.resumo}</p>
-              </div>
-            )}
           </div>
 
-          <p id="mapa-ajuda" className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-[var(--fv-rosa-claro)]/85">
+          <p id="mapa-ajuda" className="mt-8 max-w-xl text-[0.95rem] leading-relaxed text-[var(--fv-rosa-claro)]/85">
             Arraste para andar pelo mapa e toque num número para ler sobre o lugar. Para aproximar, use os botões, dois dedos ou
             Ctrl com a rolagem do mouse. No teclado, selecione o mapa e use as setas, + e −.
           </p>
