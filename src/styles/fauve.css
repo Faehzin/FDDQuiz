@@ -790,6 +790,11 @@
 }
 
 @media (max-width: 639px) {
+  .mapa-pin {
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.8rem;
+  }
   .mapa-ctl {
     width: 2.4rem;
     height: 2.4rem;
