@@ -20,9 +20,9 @@ const PILLARS = [
     s: 'var(--fv-limao)',
   },
   {
-    titulo: 'Uma era de ouro',
+    titulo: 'A Era de Bronze',
     texto:
-      'Graças a uns certos semideuses, o Olimpo ganhou regras novas. Agora todo deus precisa reconhecer os próprios filhos e marcá-los com o seu símbolo.',
+      'No ano zero, o mundo inteiro viu Zeus lutar contra monstros com o próprio corpo. Desde então, todo deus marca os filhos com o seu símbolo e tem um bairro em Lua Nova. Os semideuses chamam esse tempo de Era de Bronze Demihumana.',
     deus: 'apolo',
     c: 'var(--fv-violeta)',
     s: 'var(--fv-ciano)',
@@ -41,8 +41,8 @@ export default function UniversoSection() {
             </Item>
           </div>
           <Item as="p" className="text-lg leading-relaxed text-[var(--fv-ultramar)]/85">
-            Filhos do Destino se passa em <strong className="text-[var(--fv-rosa-forte)]">Pandora</strong>: o nome que damos à nossa
-            própria Terra, com os mesmos continentes, países e cidades. Só que aqui os antigos deuses gregos são reais e governam o
+            Filhos do Destino se passa em <strong className="text-[var(--fv-rosa-forte)]">Pandora</strong>: um mundo espelhado na nossa
+            Terra, com os mesmos continentes, países e cidades. Só que aqui os antigos deuses gregos são reais e governam o
             universo com as próprias mãos.
           </Item>
         </Reveal>

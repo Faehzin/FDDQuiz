@@ -125,7 +125,7 @@ export default function CampanhaSection() {
               Filhos do Destino: Origens
             </Item>
             <Item as="p" className="mt-6 text-lg leading-relaxed text-[var(--fv-rosa-claro)]/95">
-              1964, sul da Inglaterra. Seis semideuses recebem uma missão estranha do Olimpo: viajar de trem.
+              1964 (ou 3964 DT, no calendário dos deuses), sul da Inglaterra. Seis semideuses recebem uma missão estranha do Olimpo: viajar de trem.
             </Item>
             <Item as="p" className="mt-4 text-lg leading-relaxed text-[var(--fv-rosa-claro)]/95">
               É a primeira história do universo canônico de Filhos do Destino, com personagens e acontecimentos que vão estar no

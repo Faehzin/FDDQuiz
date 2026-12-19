@@ -48,9 +48,9 @@ export default function MundoSection() {
               <p className="fv-hand text-2xl text-[var(--fv-ciano)]">Cidade de Lua Nova</p>
               <h3 className="fv-display mt-2 text-[clamp(2rem,4.5vw,3rem)]">Feita por e para semideuses</h3>
               <p className="mt-5 leading-relaxed text-[var(--fv-rosa-claro)]/90">
-                Uma cidade-estado escondida no interior do Brasil. Lá, todos aprendem a lutar, cozinhar, coletar recursos e sobreviver
-                por conta própria. Um campo eletromagnético a esconde das tecnologias humanas, e Nyx, a deusa da noite, cuida dela de
-                perto.
+                Uma cidade-estado escondida numa dimensão própria, no interior do Brasil. Lá, todos aprendem a lutar, cozinhar, coletar recursos e sobreviver
+                por conta própria. Um campo eletromagnético a esconde das tecnologias humanas, e Nyx e Poseidon, os dois deuses que a
+                abençoaram, cuidam dela de perto.
               </p>
               <p className="mt-5 leading-relaxed text-[var(--fv-rosa-claro)]/90">
                 Lua Nova escolhe quem entra. Pra chegar até ela, todo semideus precisa responder a uma única pergunta:

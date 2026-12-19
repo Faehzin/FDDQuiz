@@ -5,7 +5,7 @@ export const GODS = [
     nome: 'Zeus',
     dominio: 'Céu e Trovões',
     descricao:
-      'Pai dos deuses e senhor do raio, Zeus é a autoridade que ordena as leis do mundo. Seus descendentes em Filhos do Destino nascem com uma vontade natural de liderar, grande carisma e bom humor! Mas sua paciência é seriamente testada quando alguém desafia seus planos.',
+      'Pai dos deuses e senhor do raio, Zeus é a autoridade que ordena as leis do mundo. Seus filhos nascem com uma vontade natural de liderar, grande carisma e bom humor! Mas sua paciência é seriamente testada quando alguém desafia seus planos.',
     traits: { coragem: 0.7, sabedoria: 0.5, ordem: 0.8, astucia: 0.2, compaixao: 0.1, ambicao: 0.9, preguica: -0.3, confianca: 0.9 },
     imagem: 'src/assets/imagens/deuses/zeus.png',
   },
@@ -14,7 +14,7 @@ export const GODS = [
     nome: 'Poseidon',
     dominio: 'Mares e Tempestades',
     descricao:
-      'Instável como as marés que comanda, Poseidon é força bruta e emoção sem filtro. O deus mais perigoso entre os três grandes. Seus filhos carregam um temperamento ambíguo demais: podem ser protetores e decisivos, ou imprevisíveis e destrutivos. A única diferença está em como e onde cresceram.',
+      'Instável como as marés que comanda, Poseidon é força bruta e emoção sem filtro. O mais perigoso dos três grandes, e afastado do Olimpo desde que foi à guerra contra Zeus. Seus filhos carregam um temperamento ambíguo demais: podem ser protetores e decisivos, ou imprevisíveis e destrutivos. A única diferença está em como e onde cresceram.',
     traits: { coragem: 0.8, sabedoria: 0.2, ordem: -0.3, astucia: 0.1, compaixao: 0.0, ambicao: 0.5, preguica: -0.2, confianca: 0.7 },
     imagem: 'src/assets/imagens/deuses/poseidon.png',
   },
@@ -38,10 +38,10 @@ export const GODS = [
   },
   {
     id: 'apolo',
-    nome: 'Apolo',
+    nome: 'Apollo',
     dominio: 'Sol, Profecia e Artes',
     descricao:
-      'Deus da luz, da música e da profecia, Apolo é o próprio conceito da perfeição. Se a vida é uma arte, então Apolo é toda a vida. E claro, sua prole seria confiante, egocêntrica e naturalmente talentosa como o tal. Carismáticos, mas arrogantes, provavelmente se acham os melhores em tudo. Beijam muito bem.',
+      'Deus da luz, da música e da profecia, Apollo é o próprio conceito da perfeição. Se a vida é uma arte, então Apollo é toda a vida. E claro, sua prole seria confiante, egocêntrica e naturalmente talentosa como o tal. Carismáticos, mas arrogantes, provavelmente se acham os melhores em tudo. Beijam muito bem.',
     traits: { coragem: 0, sabedoria: 0.7, ordem: 0.4, astucia: -0.3, compaixao: 0.7, ambicao: 0.1, preguica: 0.5, confianca: 0.7 },
     imagem: 'src/assets/imagens/deuses/apolo.png',
   },
@@ -59,7 +59,7 @@ export const GODS = [
     nome: 'Afrodite',
     dominio: 'Amor e Beleza',
     descricao:
-      'Afrodite tem domínio do extremo oposto de seu secreto amante: o amor. Apaixonados, dedicados e singelos são seus filhos, que sempre vão estar confusos com alguma escolha de sim ou não. Os mais protetores entre todos os semideuses, amam com tamanha convicção que jamais podem deixar alguém do grupo morrer. Contudo, ninguém realmente AMA um filho de Afrodite...',
+      'Afrodite domina o extremo oposto de seu amante secreto: o amor. Apaixonados, dedicados e singelos são seus filhos, que sempre vão estar confusos com alguma escolha de sim ou não. Os mais protetores entre todos os semideuses, amam com tamanha convicção que jamais podem deixar alguém do grupo morrer. Contudo, ninguém realmente AMA um filho de Afrodite...',
     traits: { coragem: 0.2, sabedoria: -0.1, ordem: -0.4, astucia: 0.6, compaixao: 1, ambicao: 0.4, preguica: 0.6, confianca: 0.8 },
     imagem: 'src/assets/imagens/deuses/afrodite.png',
   },
@@ -68,7 +68,7 @@ export const GODS = [
     nome: 'Hefesto',
     dominio: 'Forja e Criação',
     descricao:
-      'Inteligente, sábio e rancoroso como um antigo orvalho, Hefesto sempre vai se lembrar de alguém que o machucou. Seus filhos são muito parecidos: pensam demais, sempre estão distraídos ou iniciando novos projetos e vão odiar você pelo resto da vida, caso machuque-os por seus atos.',
+      'Inteligente, honesto e rancoroso como ninguém, Hefesto sempre vai se lembrar de alguém que o machucou. Seus filhos são muito parecidos: pensam demais, sempre estão distraídos ou iniciando novos projetos e vão odiar você pelo resto da vida, caso você os machuque.',
     traits: { coragem: 0.3, sabedoria: 0.8, ordem: 0.8, astucia: 0.4, compaixao: 0.2, ambicao: 0.4, preguica: -0.7, confianca: 0.2 },
     imagem: 'src/assets/imagens/deuses/hefesto.png',
   },
@@ -86,16 +86,16 @@ export const GODS = [
     nome: 'Deméter',
     dominio: 'Colheita e Fertilidade',
     descricao:
-      'Deméter se apresenta como alguém paciente, generosa, incansável. Seus descendentes colocam o bem-estar coletivo acima da própria ambição e sempre são os mais queridinhos em um grupo. Contudo, vão se fazer de coitados para conseguirem o quê querem. São perigosos quando irritados.',
+      'Deméter se apresenta como alguém paciente, generosa, incansável. Seus descendentes colocam o bem-estar coletivo acima da própria ambição e sempre são os mais queridinhos em um grupo. Contudo, vão se fazer de coitados para conseguirem o que querem. São perigosos quando irritados.',
     traits: { coragem: 0.1, sabedoria: 0.5, ordem: 0.5, astucia: 0, compaixao: 0.9, ambicao: -0.1, preguica: 0, confianca: 0.3 },
     imagem: 'src/assets/imagens/deuses/demeter.png',
   },
   {
     id: 'dionisio',
-    nome: 'Dionisio',
+    nome: 'Dionísio',
     dominio: 'Vinho e Êxtase',
     descricao:
-      'Dioniso rompe regras como quem rompe garrafas. Culpa, ansiedade ou represálias? Dane-se! Seus filhos vivem intensamente o presente, atraem multidões e desconfiam de qualquer coisa que pareça fácil demais. São populistas natos, e conseguem se passar por qualquer um para alcançar um objetivo, se conseguirem definir um.',
+      'Primeiro semideus a subir ao Olimpo como deus, Dionísio rompe regras como quem rompe garrafas. Culpa, ansiedade ou represálias? Dane-se! Seus filhos vivem intensamente o presente, atraem multidões e desconfiam de qualquer coisa que pareça fácil demais. São populistas natos, e conseguem se passar por qualquer um para alcançar um objetivo, se conseguirem definir um.',
     traits: { coragem: 0.3, sabedoria: 0.2, ordem: -0.4, astucia: 0.3, compaixao: 0.4, ambicao: -0.1, preguica: 1, confianca: 0.5 },
     imagem: 'src/assets/imagens/deuses/dionisio.png',
   },
@@ -111,27 +111,27 @@ export const GODS = [
   {
     id: 'hecate',
     nome: 'Hécate',
-    dominio: 'Magia e encruzilhadas',
+    dominio: 'Magia e Encruzilhadas',
     descricao:
-      'Guardiã silenciosa do oculto, Hécate toca tudo aquilo que não conseguimos compreender. Sua prolé é quieta, calma, reflexiva e estudiosa. Acreditam que toda palavra tem poder, confiam em cristais e estrelas. Supersticiosos, nunca diga algo ambíguo para um filho de Hécate: ele irá achar o resultado dessa encruzilhada.',
+      'Guardiã silenciosa do oculto, Hécate toca tudo aquilo que não conseguimos compreender. Sua prole é quieta, calma, reflexiva e estudiosa. Acreditam que toda palavra tem poder, confiam em cristais e estrelas. Supersticiosos, nunca diga algo ambíguo para um filho de Hécate: ele irá achar o resultado dessa encruzilhada.',
     traits: { coragem: 0.1, sabedoria: 1, ordem: 0.2, astucia: -0.5, compaixao: 0.6, ambicao: -0.3, preguica: 0.1, confianca: -0.3 },
     imagem: 'src/assets/imagens/deuses/hecate.png',
   },
   {
     id: 'nyx',
     nome: 'Nyx',
-    dominio: 'Astros e intímo',
+    dominio: 'Noite e Segredos',
     descricao:
-      'Nyx é a rainha dos segredos, dos astros, estrelas e do próprio íntimo do humano. Ela lhe abraça quando guardas um segredo pessoal, quando coloca uma face que não é sua para agradar à outrém. Seus filhos são atenciosos, bons ouvintes e aconchegantes, como um céu estrelado.',
+      'Nyx é a rainha dos segredos, dos astros, das estrelas e do próprio íntimo do ser humano. Ela te abraça quando você guarda um segredo, quando coloca uma face que não é sua para agradar a outra pessoa. É uma das duas protetoras de Lua Nova, ao lado de Poseidon. Seus filhos são atenciosos, bons ouvintes e aconchegantes, como um céu estrelado.',
     traits: { coragem: 0.3, sabedoria: 0.6, ordem: 0.2, astucia: 0.4, compaixao: 0.8, ambicao: 0, preguica: -0.1, confianca: 1 },
     imagem: 'src/assets/imagens/deuses/nyx.png',
   },
   {
     id: 'thanatos',
-    nome: 'Thanatos',
+    nome: 'Thânato',
     dominio: 'Morte',
     descricao:
-      'O último suspiro é o mais belo de todos para Thânato. Nenhum mortal vai à Hades sem a presença deste ser carregando sua alma em seus braços. Seus filhos são serenos, cumprem promessas à risca e raramente demonstram o peso que carregam por dentro. Sempre gostam do final de todas as histórias, e odeiam fofocas inacabadas.',
+      'O último suspiro é o mais belo de todos para Thânato. Nenhum mortal chega ao reino de Hades sem a presença deste ser carregando sua alma em seus braços. Seus filhos são serenos, cumprem promessas à risca e raramente demonstram o peso que carregam por dentro. Sempre gostam do final de todas as histórias, e odeiam fofocas inacabadas.',
     traits: { coragem: 0.5, sabedoria: 0.7, ordem: 0.3, astucia: -0.1, compaixao: -0.9, ambicao: 0, preguica: 0.9, confianca: 0.3 },
     imagem: 'src/assets/imagens/deuses/thanatos.png',
   },
@@ -140,7 +140,7 @@ export const GODS = [
     nome: 'Nêmesis',
     dominio: 'Justiça e Equilíbrio',
     descricao:
-      'A Filha da Noite e guardiã da justiça divina, Nêmesis é o equilíbrio que pune o orgulho desmedido e recompensa a humildade. Seus filhos carregam o peso da justiça, sendo observadores implacáveis, nunca deixando um erro passar impune. Preferem morrer ao errar, e acreditam que seguir o certo é seguir o que foi prescrito pelos nossos antepassados.',
+      'A Filha da Noite e guardiã da justiça divina, Nêmesis é o equilíbrio que pune o orgulho desmedido e recompensa a humildade. Seus filhos carregam o peso da justiça, sendo observadores implacáveis, e nunca deixam um erro passar impune. Preferem morrer ao errar, e acreditam que seguir o certo é seguir o que foi prescrito pelos nossos antepassados.',
     traits: { coragem: 0.5, sabedoria: 0.8, ordem: 1, astucia: -0.3, compaixao: -0.2, ambicao: 0.2, preguica: -0.4, confianca: 0.8 },
     imagem: 'src/assets/imagens/deuses/nemesis.png',
   },

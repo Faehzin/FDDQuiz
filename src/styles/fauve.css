@@ -479,7 +479,21 @@
 
 .mapa-pin-wrap {
   position: relative;
-  transform-origin: center;
+  transform-origin: 50% 100%;
+  padding-bottom: 0.55rem;
+}
+/* ponta da gota, que encosta no local */
+.mapa-pin-wrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--fv-ultramar);
+  border-radius: 0 0 0.15rem 0;
+  pointer-events: none;
 }
 .mapa-pin {
   display: grid;
@@ -508,11 +522,16 @@
   box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.85), 4px 4px 0 4px var(--fv-rosa-forte);
   transform: scale(1.15);
 }
+.mapa-pin {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
 .mapa-pin-nome {
   position: absolute;
   left: 50%;
-  top: calc(100% + 0.45rem);
-  transform: translateX(-50%) translateY(-3px);
+  bottom: calc(100% + 0.4rem);
+  transform: translateX(-50%) translateY(3px);
   white-space: nowrap;
   border-radius: 0.6rem;
   background: var(--fv-ultramar);

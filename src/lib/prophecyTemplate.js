@@ -20,7 +20,7 @@ const ABERTURAS_POR_DEUS = {
     'Nas profundezas onde nenhuma luz do Olimpo alcança, onde cada passo é contado e nada se esquece,\n',
     'Enquanto o silêncio do submundo guardar mais verdade que qualquer palácio acima dele,\n',
     'Sob a sombra que se estende sobre todos os vivos, lembrando que a morte é apenas o começo de outra história,\n',
-    'Enquanto os minérios chamarem por seu nome, e tudo abaixo de seus pés ainda se curvas à sua vontade,\n',
+    'Enquanto os minérios chamarem por seu nome, e tudo abaixo de seus pés ainda se curvar à sua vontade,\n',
   ],
   atena: [
     'Sob o olhar frio de quem já viu todas as jogadas antes de a primeira peça se mover,\n',
@@ -118,7 +118,7 @@ const MISSOES_POR_ORG = {
     'o poder absoluto te chama, e a Imítheos promete que o sangue divino não deveria se curvar a ninguém.',
     'as Moiras veem em você a ambição que a Imítheos cultiva: divino e mortal fundidos numa só vontade de comandar.',
     'seu fio se entrelaça com o da Imítheos, e você vai lutar, para sempre, por quem não tem medo de ser mais que um semideus.',
-    'o olimpo entende sua importância. A Imítheos entende sua importância. As Moiras entendem sua importância. E você entende que não há importância maior que a sua própria.',
+    'o Olimpo entende sua importância. A Imítheos entende sua importância. As Moiras entendem sua importância. E você entende que não há importância maior que a sua própria.',
   ],
   '83': [
     'seu fio está sendo cortado antes da hora pela Legião 83, que jurou libertar todo semideus do destino que os próprios deuses escreveram.',

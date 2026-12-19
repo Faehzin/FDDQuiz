@@ -1,12 +1,13 @@
 /**
- * Pino numerado do mapa. Fica no ponto do local (em % da arte) e contra-escala
+ * Pino numerado do mapa, em gota: a ponta fica no local (em % da arte), logo
+ * acima do nome que já está desenhado na arte, sem cobri-lo. Contra-escala
  * com o zoom, então mantém o mesmo tamanho na tela. Não entra na ordem do Tab:
  * quem usa teclado escolhe os lugares pela lista ao lado, que faz a mesma coisa.
  */
 export default function MapPin({ numero, location, ativo, zoom, onEscolher }) {
   return (
     <div className="absolute z-10" style={{ left: `${location.x}%`, top: `${location.y}%` }}>
-      <div className="mapa-pin-wrap" style={{ transform: `translate(-50%, -50%) scale(${1 / zoom})` }}>
+      <div className="mapa-pin-wrap" style={{ transform: `translate(-50%, -100%) scale(${1 / zoom})` }}>
         <button
           type="button"
           tabIndex={-1}

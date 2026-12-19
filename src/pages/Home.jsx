@@ -8,7 +8,7 @@ const QUIZZES = [
     to: '/quiz/deuses',
     titulo: 'Qual seu parente divino?',
     descricao:
-      'Descubra qual deus da mitologia grega originou o sangue dourado que percorre suas veias, dentre os 15 disponíveis no sistema de Filhos do Destino.',
+      'Descubra qual deus da mitologia grega originou o sangue dourado que percorre suas veias, dentre os 16 de Filhos do Destino.',
     cta: 'Descobrir meu deus',
     cor: 'var(--fv-limao)',
     sombra: 'var(--fv-rosa-forte)',
@@ -18,7 +18,7 @@ const QUIZZES = [
     to: '/quiz/organizacoes',
     titulo: 'Qual organização você integraria?',
     descricao:
-      'Semideuses nunca caminham sozinhos, mas também não vão se prender à pessoas que odeiam. Descubra qual organização do mundo de Pandora mais combina com você!',
+      'Semideuses nunca caminham sozinhos, mas também não vão se prender a pessoas que odeiam. Descubra qual organização do mundo de Pandora mais combina com você!',
     cta: 'Descobrir minha organização',
     cor: 'var(--fv-ciano)',
     sombra: 'var(--fv-violeta)',
@@ -47,7 +47,7 @@ export default function Home() {
           className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fv-rosa-claro)]/85 sm:text-lg"
         >
           Em um mundo onde a mitologia grega é real, filhos de deuses com mortais caminham
-          pela terra de Pandora e enfrentam diversos desafios. Aqui, o mundo INTEIRO sabe sobre a existência
+          por Pandora e enfrentam monstros, preconceito e o próprio destino. Aqui, o mundo INTEIRO sabe sobre a existência
           dos deuses, obrigando a humanidade a se adaptar à nova realidade. Descubra qual seria seu Parente Divino em
           Filhos do Destino, além de qual organização você defenderia, com base na sua personalidade e seus ideais!
         </motion.p>

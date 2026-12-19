@@ -58,7 +58,7 @@ export const QUESTIONS_ORGS = [
     id: 'o6',
     texto: 'Frente a uma oportunidade lucrativa mas moralmente cinzenta, você:',
     opcoes: [
-      { texto: 'Recuso. Eu sempre penso no melhor!.', effect: { coragem: 1, compaixao: 1 } },
+      { texto: 'Recuso. Eu sempre penso no melhor!', effect: { coragem: 1, compaixao: 1 } },
       { texto: 'Aceito sem pestanejar.', effect: { astucia: 2, ambicao: 1 } },
       { texto: 'Avalio os riscos com cuidado antes de decidir.', effect: { sabedoria: 2 } },
       { texto: 'Aceito, mas cuido para que ninguém saia ferido.', effect: { compaixao: 1, astucia: 1 } },

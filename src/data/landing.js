@@ -19,7 +19,7 @@ export const LANDING_ORGS = [
     img: 'Lua-nova',
     nome: 'Lua Nova',
     foco: 'A cidade dos semideuses',
-    texto: 'Protege o mundo mortal, cumpre as missões do Olimpo e acolhe quem acabou de descobrir o próprio sangue.',
+    texto: 'A cidade escondida que protege o mundo mortal, cumpre as missões do Olimpo e acolhe quem acabou de descobrir o próprio sangue.',
     cor: 'var(--fv-ciano)',
   },
   {
@@ -27,7 +27,7 @@ export const LANDING_ORGS = [
     img: 'Anthros',
     nome: 'Anthros',
     foco: 'Um novo futuro',
-    texto: 'Humanos que querem um mundo sem deuses, monstros ou semideuses. Levam a letra Zeta tatuada no braço direito.',
+    texto: 'Humanos que querem um mundo sem deuses, monstros ou semideuses. Levam a letra Zeta tatuada no braço direito e são a maior ameaça aos semideuses.',
     cor: 'var(--fv-coral)',
   },
   {
@@ -35,7 +35,7 @@ export const LANDING_ORGS = [
     img: 'Imitheos',
     nome: 'Imitheos',
     foco: 'O sangue acima de tudo',
-    texto: 'Semideuses que veem o sangue divino como o próximo passo da evolução e querem colocar a humanidade de joelhos.',
+    texto: 'Semideuses que veem o sangue misto como o próximo passo da evolução e querem colocar a humanidade de joelhos. Não usam símbolo nenhum.',
     cor: 'var(--fv-limao)',
   },
   {
@@ -51,7 +51,7 @@ export const LANDING_ORGS = [
     img: 'taurinos',
     nome: 'Taurinos',
     foco: 'Minotauros',
-    texto: 'Um grupo muito estranho que adora minotauros como deuses. Se você cair aqui, desconfie de si mesmo.',
+    texto: 'Adoram minotauros como deuses e andam com chifres falsos colados na cabeça. Se você cair aqui, desconfie de si mesmo.',
     cor: 'var(--fv-ouro)',
   },
 ];

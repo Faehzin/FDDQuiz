@@ -76,7 +76,7 @@ export function useMapCamera(ratio) {
 
   /** Centraliza um ponto da arte (em % da imagem) com pelo menos `minZoom`. */
   const flyTo = useCallback(
-    (xPct, yPct, minZoom = 2) => {
+    (xPct, yPct, minZoom = 1.8) => {
       setCam((c) => {
         const zoom = Math.max(c.zoom, minZoom);
         const ux = (xPct / 100 - 0.5) * base.width;

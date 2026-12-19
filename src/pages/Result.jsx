@@ -125,7 +125,7 @@ export default function Result() {
           viewTransition
           className="font-semibold text-[var(--fv-limao)] underline decoration-[var(--fv-rosa)] decoration-2 underline-offset-[6px] hover:text-[var(--fv-rosa-claro)]"
         >
-          Explorar o Mapa Mundi →
+          Explorar o mapa de Lua Nova →
         </Link>
       </motion.div>
     </motion.div>
